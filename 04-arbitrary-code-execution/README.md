@@ -1,6 +1,5 @@
 # [InsecureShop] 4. Arbitrary Code Execution (임의 코드 실행)
 
-- **작성자:** 
 - **취약점 유형:** Arbitrary Code Execution (CWE-470)
 - **사용 도구:** JADX / ADB / Android Studio
 

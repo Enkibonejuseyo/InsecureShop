@@ -1,6 +1,5 @@
 # [InsecureShop] 1. Hardcoded Credentials (하드코딩된 자격 증명)
 
-- **작성자:** 
 - **취약점 유형:** Hardcoded Credentials (CWE-798)
 - **사용 도구:** JADX
 

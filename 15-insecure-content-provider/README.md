@@ -1,6 +1,5 @@
 # [InsecureShop] 15. Insecure Content Provider (취약한 콘텐츠 제공자)
 
-- **작성자:** 
 - **취약점 유형:** Insecure Content Provider
 - **사용 도구:** JADX / ADB / Android Studio
 
@@ -10,7 +9,7 @@
 
 The content provider can be accessed by any third-party app to steal user credentials.
 
-> 제3자 앱이 콘텐츠 제공자에 접근하여 사용자 자격 증명을 탈취할 수 있습니다.
+> 제3자 앱이 콘텐츠 제공자에 접근하여 사용자 자격 증명을 탈취할 수 있다.
 > 
 
 ## 2. 분석 및 풀이 과정
@@ -26,7 +25,7 @@ https://developer.android.com/guide/topics/providers/content-provider-basics?hl=
 > 
 > # **콘텐츠 제공자 기본사항**
 > 
-> 콘텐츠 제공자는 중앙 저장소로의 데이터 액세스를 관리합니다. 제공자는 Android 애플리케이션의 일부이며, 대개 데이터 작업을 위한 고유의 UI를 제공합니다. 그러나 콘텐츠 제공자는 기본적으로 다른 애플리케이션에서 사용하도록 설계되었습니다. 이들은 제공자 클라이언트 객체를 사용하여 제공자에 액세스합니다. 제공자와 제공자 클라이언트는 함께 데이터에 일관된 표준 인터페이스를 제공하고, 여기에서는 프로세스 간 통신과 보안 데이터 액세스도 처리합니다.
+> 콘텐츠 제공자는 중앙 저장소로의 데이터 액세스를 관리한다. 제공자는 Android 애플리케이션의 일부이며, 대개 데이터 작업을 위한 고유의 UI를 제공한다. 그러나 콘텐츠 제공자는 기본적으로 다른 애플리케이션에서 사용하도록 설계되었다. 이들은 제공자 클라이언트 객체를 사용하여 제공자에 액세스한다. 제공자와 제공자 클라이언트는 함께 데이터에 일관된 표준 인터페이스를 제공하고, 여기에서는 프로세스 간 통신과 보안 데이터 액세스도 처리한다.
 > 
 
 https://velog.io/@ows3090/Android-ContentProvider-%EA%B5%AC%ED%98%84-%EB%B0%8F-%EC%82%AC%EC%9A%A9%EB%B2%95
@@ -38,7 +37,7 @@ https://velog.io/@ows3090/Android-ContentProvider-%EA%B5%AC%ED%98%84-%EB%B0%8F-%
 > 
 > # ContentProvider란?
 > 
-> ContentProivider는 Activity, BroadcastReceiver, Service와 동일하게 안드로이드 애플리케이션을 구성하는 4대 구성요소 중 하나로 다른 애플리케이션의 데이터에 접근이 필요할 때 사용하게 되는 컴포넌트입니다. 일반적으로 각 앱은 하나의 프로세스로 실행되며 자신의 프로세스에서 사용하는 데이터는 자신만 접근가능하도록 되어 있습니다. 하지만 사진첩에 있는 사진들을 가져오거나 연락처에 있는 연락처 정보들을 가져와야할 경우가 있습니다. 이 때 사진 앱에는 ContentProvider가 구현되어 있어 데이터를 다른 앱에서 사용할 수 있도록 통로를 제공해줍니다. 그리고 ContentProvider는 앱의 보안을 위해 생겨난 안드로이드 기본 구성요소이기 때문에 안드로이드 시스템에서 관리하며 Manifest 파일에 명시해줘야 시스템에서 알 수 있습니다.
+> ContentProivider는 Activity, BroadcastReceiver, Service와 동일하게 안드로이드 애플리케이션을 구성하는 4대 구성요소 중 하나로 다른 애플리케이션의 데이터에 접근이 필요할 때 사용하게 되는 컴포넌트이다. 일반적으로 각 앱은 하나의 프로세스로 실행되며 자신의 프로세스에서 사용하는 데이터는 자신만 접근가능하도록 되어 있다. 하지만 사진첩에 있는 사진들을 가져오거나 연락처에 있는 연락처 정보들을 가져와야할 경우가 있다. 이 때 사진 앱에는 ContentProvider가 구현되어 있어 데이터를 다른 앱에서 사용할 수 있도록 통로를 제공해준다. 그리고 ContentProvider는 앱의 보안을 위해 생겨난 안드로이드 기본 구성요소이기 때문에 안드로이드 시스템에서 관리하며 Manifest 파일에 명시해줘야 시스템에서 알 수 있다.
 > 
 
 일단 `exported="true"`가 있음

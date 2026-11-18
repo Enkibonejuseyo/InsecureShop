@@ -1,6 +1,5 @@
 # [InsecureShop] 7. Theft of Arbitrary Files (임의 파일 탈취)
 
-- **작성자:** 
 - **취약점 유형:** Theft of Arbitrary Files
 - **사용 도구:** JADX / ADB / Android Studio
 

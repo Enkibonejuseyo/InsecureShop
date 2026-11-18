@@ -1,6 +1,5 @@
 # [InsecureShop] 8. Using Components with Known Vulnerabilities (알려진 취약점이 있는 구성요소 사용)
 
-- **작성자:** 
 - **취약점 유형:** Using Components with Known Vulnerabilities
 - **사용 도구:** JADX / ADB / Android Studio
 
@@ -8,7 +7,7 @@
 
 ## 1. Description (문제 개요)
 
-앱에서 사용되는 취약한 구성 요소 또는 라이브러리를 식별하여 로컬 파일을 원격 도메인으로 유출할 수 있는지 확인합니다.
+앱에서 사용되는 취약한 구성 요소 또는 라이브러리를 식별하여 로컬 파일을 원격 도메인으로 유출할 수 있는지 확인한다.
 
 ## 2. 분석 및 풀이 과정
 
@@ -17,15 +16,15 @@
 취약한 구성요소 or 라이브러리
 * 라이브러리 : 여러 앱에서 공통으로 사용할 수 있는 기능을 재사용 가능하게 묶어둔 도구
 
-insecureshop.apk파일을 zip으로 변환 후 열어봤을 때 lib폴더가 존재하지 않습니다. → 네이티브 라이브러리쪽은 아닌것 같습니다.
+insecureshop.apk파일을 zip으로 변환 후 열어봤을 때 lib폴더가 존재하지 않는다. → 네이티브 라이브러리쪽은 아닌것 같다.
 
-JADX의 소스코드/com 패키지 하위에 insecureshop외에 2개가 더 있습니다.(bumptech.glide / google)
+JADX의 소스코드/com 패키지 하위에 insecureshop외에 2개가 더 있다.(bumptech.glide / google)
 
-google쪽 보다는 bumptech.glide쪽이 취약할 가능성 높아보입니다.
+google쪽 보다는 bumptech.glide쪽이 취약할 가능성 높아 보인다.
 bumptech.glide : 안드로이드용 오픈소스 이미지 로딩 및 캐싱 라이브러리
 
-bumptech.glide쪽에서 특별한게 보이지 않아 둘러보던 중 JADX의 소스코드폴더 하위에 upload라는 단어를 발견했습니다.( net.gotev.uploadservice )
-이 이름 AndroidManifest.xml에서 봤던 기억이 있어 확인해봤습니다. 설정부분을 보니 exported=true로 설정되어 있어 외부에서 접근이 가능해 취약점인것으로 생각하고 분석하기로 했습니다.
+bumptech.glide쪽에서 특별한게 보이지 않아 둘러보던 중 JADX의 소스코드폴더 하위에 upload라는 단어를 발견했다.( net.gotev.uploadservice )
+이 이름 AndroidManifest.xml에서 봤던 기억이 있어 확인해봤다. 설정부분을 보니 exported=true로 설정되어 있어 외부에서 접근이 가능해 취약점인것으로 생각하고 분석하기로 했다.
 
 ![image.png](images/image.png)
 
@@ -37,15 +36,15 @@ onStartCommand : 컴포넌트가 실행될 때 마다 실행
 
 </aside>
 
-아래는 UploadService에 대한 분석내용입니다.
+아래는 UploadService에 대한 분석 내용이다.
 
-UploadService의 onCreate에는 기기가 잠들지 않게(화면이 꺼지지 않게), JVM이 사용 가능한 코어 개수를 가져와서 업로드 실행 스레드를 생성하는 코드가 있습니다. 
+UploadService의 onCreate에는 기기가 잠들지 않게(화면이 꺼지지 않게), JVM이 사용 가능한 코어 개수를 가져와서 업로드 실행 스레드를 생성하는 코드가 있다. 
 
-onStartCommand를 보면 받아온 Extra의 액션값을 비교해 일치하지 않으면 바로 종료합니다.(우회해야함) getTask에서 리턴 받은 Task가 null인지, 2번 업로드중인지 검증 후 uploadThreadPool.execute함수로 업로드를 실행합니다. `ThreadPoolExecutor` 를 새 객채로 생성한 `uploadThreadPool`를 통해 execute하면 currentTask클래스의 run()함수가 실행됩니다. MultipartUploadTask에는 run함수가 존재하지 않기 때문에 부모클래스로 타고 올라가서 UploadTask클래스의 run함수가 실행됩니다. run함수에서 upload함수를 실행하는데 마찬가지로 MultipartUploadTask에는 upload함수가 존재하지 않기 때문에 부모 클래스인 HttpUploadTask의 upload함수가 실행되어 getResponse(this)를 호출하고, HurlStackConnection.getResponse()에서 delegate.onBodyReady()를 통해 MultipartUploadTask.onBodyReady()가 실행됩니다. onBodyReady() 내부의 writeFiles()에서 UploadFile.getStream()으로 파일을 읽어 bodyWriter.writeStream()으로 공격자 서버로 전송합니다.
+onStartCommand를 보면 받아온 Extra의 액션값을 비교해 일치하지 않으면 바로 종료한다.(우회해야함) getTask에서 리턴 받은 Task가 null인지, 2번 업로드중인지 검증 후 uploadThreadPool.execute함수로 업로드를 실행한다. `ThreadPoolExecutor` 를 새 객채로 생성한 `uploadThreadPool`를 통해 execute하면 currentTask클래스의 run()함수가 실행된다. MultipartUploadTask에는 run함수가 존재하지 않기 때문에 부모클래스로 타고 올라가서 UploadTask클래스의 run함수가 실행된다. run함수에서 upload함수를 실행하는데 마찬가지로 MultipartUploadTask에는 upload함수가 존재하지 않기 때문에 부모 클래스인 HttpUploadTask의 upload함수가 실행되어 getResponse(this)를 호출하고, HurlStackConnection.getResponse()에서 delegate.onBodyReady()를 통해 MultipartUploadTask.onBodyReady()가 실행된다. onBodyReady() 내부의 writeFiles()에서 UploadFile.getStream()으로 파일을 읽어 bodyWriter.writeStream()으로 공격자 서버로 전송한다.
 
-getTask는 “taskClass”키의 값으로 문자열 타입의 Extra를 받고 바로 메모리에 로드 후 UploadTask를 상속받는 클래스인지 확인합니다. → taskClass를 키로 전달할 값(클래스)는 UploadTask를 상속받는 클래스여야 합니다.
-Extra로 받아온 해당 클래스를 UploadTask로 형변환 합니다.(상속 받은 클래스라 오류가 나지 않음)
-그 후 해당 객체의 init함수에게 받아온 Extra들을 intent형태로 전달하고 실행된 값을 return합니다.
+getTask는 “taskClass”키의 값으로 문자열 타입의 Extra를 받고 바로 메모리에 로드 후 UploadTask를 상속받는 클래스인지 확인한다. → taskClass를 키로 전달할 값(클래스)는 UploadTask를 상속받는 클래스여야 한다.
+Extra로 받아온 해당 클래스를 UploadTask로 형변환 한다.(상속 받은 클래스라 오류가 나지 않음)
+그 후 해당 객체의 init함수에게 받아온 Extra들을 intent형태로 전달하고 실행된 값을 return한다.
 
 ```java
 **[UploadService]**
@@ -124,7 +123,7 @@ UploadTask getTask(Intent intent) {
 }
 ```
 
-여기서부터는 결과적 공격 흐름에는 포함되지 않지만 데이터를 어떤식으로 전송해야 할지에 대한 분석입니다. 공격자가 UploadTask에 전달할 수 있는 데이터는 (UploadTaskParameters)형태의 “taskParmeters”키/값입니다.
+여기서부터는 결과적 공격 흐름에는 포함되지 않지만 데이터를 어떤식으로 전송해야 할지에 대한 분석이다. 공격자가 UploadTask에 전달할 수 있는 데이터는 (UploadTaskParameters)형태의 “taskParmeters”키/값이다.
 
 ```java
 **[UploadTask]**
@@ -171,9 +170,9 @@ public final void run() {
 }
 ```
 
-UploadTaskParameters의 부모 클래스가 Parcelable인데 이 클래스는 writeToParcel로 저장한 데이터를 바이트 스트림으로 전송해 전송받은 측에서 다시 조립해서 객체를 사용하는 방식입니다. Android는 프로세스간 통신에서 메모리를 직접 공유하지 않기 때문에 이렇게 전송합니다.
+UploadTaskParameters의 부모 클래스가 Parcelable인데 이 클래스는 writeToParcel로 저장한 데이터를 바이트 스트림으로 전송해 전송받은 측에서 다시 조립해서 객체를 사용하는 방식이다. Android는 프로세스간 통신에서 메모리를 직접 공유하지 않기 때문에 이렇게 전송한다.
 
-writeToParcel함수를 보면 입력해야할 데이터가 총 6개인데 `notificationConfig`는 알림 표시용 설정으로 파일 전송 자체에는 영향이 없고, writeParcelable(null, 0)이 null을 허용하기 때문에 null로 대체 가능합니다.
+writeToParcel함수를 보면 입력해야할 데이터가 총 6개인데 `notificationConfig`는 알림 표시용 설정으로 파일 전송 자체에는 영향이 없고, writeParcelable(null, 0)이 null을 허용하기 때문에 null로 대체 가능하다.
 
 ```java
 **[UploadTaskParameters]**
@@ -227,13 +226,13 @@ public final class UploadTaskParameters implements Parcelable {
 }
 ```
 
-다시 공격 흐름으로 돌아와서 UploadTask를 상속받는 클래스가 총 5개 있는데 “외부 도메인” 힌트로 HttpUploadTask쪽을 먼저 살펴봤습니다. 
+다시 공격 흐름으로 돌아와서 UploadTask를 상속받는 클래스가 총 5개 있는데 “외부 도메인” 힌트로 HttpUploadTask쪽을 먼저 살펴봤다. 
 
 ![image.png](images/image_1.png)
 
-upload함수는 자식 클래스(MultipartUploadTask)의 getBodyLength()함수로 파일 크기를 계산해온 뒤, 공격자가 전달한 ParcelableExtra에 담긴 내용을 토대로 http연결 후 전송합니다.
+upload함수는 자식 클래스(MultipartUploadTask)의 getBodyLength()함수로 파일 크기를 계산해온 뒤, 공격자가 전달한 ParcelableExtra에 담긴 내용을 토대로 http연결 후 전송한다.
 
-totalBodyBytes는 HurlStackConnection형태이고, 해당 클래스의 getResponse함수는 [다음](%EC%95%8C%EB%A0%A4%EC%A7%84%20%EC%B7%A8%EC%95%BD%EC%A0%90%EC%9D%B4%20%EC%9E%88%EB%8A%94%20%EA%B5%AC%EC%84%B1%20%EC%9A%94%EC%86%8C%20%EC%82%AC%EC%9A%A9(8)%204009a67ec5fd8059a2a9cf2b5bd33197.md)과 같습니다.
+totalBodyBytes는 HurlStackConnection형태이고, 해당 클래스의 getResponse함수는 [다음](%EC%95%8C%EB%A0%A4%EC%A7%84%20%EC%B7%A8%EC%95%BD%EC%A0%90%EC%9D%B4%20%EC%9E%88%EB%8A%94%20%EA%B5%AC%EC%84%B1%20%EC%9A%94%EC%86%8C%20%EC%82%AC%EC%9A%A9(8)%204009a67ec5fd8059a2a9cf2b5bd33197.md)과 같다.
 
 ```java
 **[HttpUploadTask]**
@@ -277,13 +276,13 @@ public abstract class HttpUploadTask extends UploadTask implements HttpConnectio
 }
 ```
 
-Http 연결할 때 `UploadService.HTTP_STACK.createNewConnection()` 를 사용하는데 UploadService에서 HTTP_STACK은 HurlStack()의 객체라고 선언되어있습니다.
+Http 연결할 때 `UploadService.HTTP_STACK.createNewConnection()` 를 사용하는데 UploadService에서 HTTP_STACK은 HurlStack()의 객체라고 선언되어 있다.
 
 ```java
 public static HttpStack HTTP_STACK = new HurlStack();
 ```
 
-HurlStack.createNewConnection은 HurlStackConnection을 반환합니다.
+HurlStack.createNewConnection은 HurlStackConnection을 반환한다.
 
 ```java
 **[HurlStack]**
@@ -304,7 +303,7 @@ public ServerResponse getResponse(HttpConnection.RequestBodyDelegate delegate) t
 }
 ```
 
-delegate.onBodyReady를 따라가면 구현이 안되어있는데  HttpUploadTask가 HttpConnection을 implements하고 있고 이걸 자식클래스인 MultipartUplaodTask에서 구현해주고 있습니다.
+delegate.onBodyReady를 따라가면 구현이 안되어있는데  HttpUploadTask가 HttpConnection을 implements하고 있고 이걸 자식클래스인 MultipartUplaodTask에서 구현해주고 있다.
 
 ```java
 **[HttpConnection]**
@@ -316,7 +315,7 @@ public interface HttpConnection {
 }
 ```
 
-그래서 MultipartUploadTask.onBodyReady 와 같습니다.
+그래서 MultipartUploadTask.onBodyReady 와 같다.
 
 ```java
 **[MultipartUploadTask]**
@@ -347,12 +346,12 @@ private void writeFiles(BodyWriter bodyWriter) throws IOException {
     }
 ```
 
-HttpUploadTask클래스 또한 추상클래스이기 때문에 상속받는 클래스가 있는지 검색합니다. 
-텍스트, 파일 등을 전달하기 때문에 MultipartUploadTask를 사용할 예정입니다.
+HttpUploadTask클래스 또한 추상클래스이기 때문에 상속받는 클래스가 있는지 검색한다. 
+텍스트, 파일 등을 전달하기 때문에 MultipartUploadTask를 사용할 예정이다.
 
 ![image.png](images/image_2.png)
 
-UploadFile의 생성자를 보면 SchemeHandlerFactory.getInstance로 경로 비교하는 조건문이 있습니다.
+UploadFile의 생성자를 보면 SchemeHandlerFactory.getInstance로 경로 비교하는 조건문이 있다.
 
 ```java
 **[UploadFile]**
@@ -385,7 +384,7 @@ UploadFile의 생성자를 보면 SchemeHandlerFactory.getInstance로 경로 비
     }
 ```
 
-SchemeHandlerFactory 클래스의 getInstance함수는 해당 클래스로 객체를 하나 만듭니다. 그래서 생성자를 보면 파일 절대경로에 어떤 scheme을 사용해야 하는지 나와있습니다. (’/’ 와 ‘content://’만 사용 가능)
+SchemeHandlerFactory 클래스의 getInstance함수는 해당 클래스로 객체를 하나 만든다. 그래서 생성자를 보면 파일 절대경로에 어떤 scheme을 사용해야 하는지 나와 있다. (’/’ 와 ‘content://’만 사용 가능)
 
 ```java
 **[SchemeHandlerFactory]**
@@ -413,9 +412,9 @@ SchemeHandlerFactory 클래스의 getInstance함수는 해당 클래스로 객�
 
 [풀이과정]
 
-분석한 내용을 토대로 InsecureShop의 UploadService를 외부에서 호출하는 악성 앱을 제작합니다.
+분석한 내용을 토대로 InsecureShop의 UploadService를 외부에서 호출하는 악성 앱을 제작한다.
 
-악성 앱에서 `UploadTaskParameters`, `UploadFile`, `HttpUploadTaskParameters` 객체를 생성해 Intent에 담아 전송해야 합니다. 그런데 이 클래스들은 InsecureShop APK 안에만 존재하므로 악성 앱에서는 직접 사용할 수 없습니다.  또한 Android의 Parcelable 역직렬화는 패키지명 + 클래스명으로 클래스를 찾기 때문에, 악성 앱에 **동일한 패키지명**으로 클래스를 복사해야 InsecureShop이 받는 쪽에서 정상적으로 역직렬화할 수 있습니다.
+악성 앱에서 `UploadTaskParameters`, `UploadFile`, `HttpUploadTaskParameters` 객체를 생성해 Intent에 담아 전송해야 한다. 그런데 이 클래스들은 InsecureShop APK 안에만 존재하므로 악성 앱에서는 직접 사용할 수 없다.  또한 Android의 Parcelable 역직렬화는 패키지명 + 클래스명으로 클래스를 찾기 때문에, 악성 앱에 **동일한 패키지명**으로 클래스를 복사해야 InsecureShop이 받는 쪽에서 정상적으로 역직렬화할 수 있다.
 
 <aside>
 
@@ -425,7 +424,7 @@ SchemeHandlerFactory 클래스의 getInstance함수는 해당 클래스로 객�
 - net.gotev.uploadservice.NameValue
 </aside>
 
-저희가 전달할 데이터는 아래와 같습니다.
+저희가 전달할 데이터는 아래와 같다.
 
 1. Action
 2. upload에 사용되는 클래스
@@ -433,7 +432,7 @@ SchemeHandlerFactory 클래스의 getInstance함수는 해당 클래스로 객�
 4. upload할 파일 절대경로
 5. http통신을 위한 데이터
 
-탈취할 파일과 업로드 파라미터를 설정합니다. HTTP 통신 설정 후  Intent 조립 및 서비스 호출합니다.
+탈취할 파일과 업로드 파라미터를 설정한다. HTTP 통신 설정 후  Intent 조립 및 서비스 호출한다.
 
 ```java
 **[Test App - MainActivity.java]**
@@ -498,7 +497,7 @@ public class MainActivity extends Activity {
 }
 ```
 
-악성앱 실행 후 버튼을 클릭하면 열어둔 webhook.site로 앱 내부 데이터가 탈취됩니다.
+악성앱 실행 후 버튼을 클릭하면 열어둔 webhook.site로 앱 내부 데이터가 탈취된다.
 
 ![image.png](images/image_3.png)
 

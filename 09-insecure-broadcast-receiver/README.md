@@ -1,6 +1,5 @@
 # [InsecureShop] 9. Insecure Broadcast Receiver (취약한 브로드캐스트 리시버)
 
-- **작성자:** 
 - **취약점 유형:** Insecure Broadcast Receiver
 - **사용 도구:** JADX / ADB
 
@@ -10,7 +9,7 @@
 
 An exported activity registers a broadcast during onCreate method execution. An attacker can trigger this broadcast and provide arbitrary URL in 'web_url' parameter.
 
-> export된 액티비티가 onCreate 실행 중 브로드캐스트를 등록합니다. 공격자는 이 브로드캐스트를 실행하고 'web_url' 매개변수에 임의의 URL을 넣을 수 있습니다.
+> export된 액티비티가 onCreate 실행 중 브로드캐스트를 등록한다. 공격자는 이 브로드캐스트를 실행하고 'web_url' 매개변수에 임의의 URL을 넣을 수 있다.
 > 
 
 ## 2. 분석 및 풀이 과정
@@ -28,14 +27,14 @@ https://leevisual.tistory.com/210
 > 
 > 
 > 
-> BroadcastReceiver 는 안드로이드 4대 컴퍼넌트중 하나로 기기에서 발생하는 브로드캐스트 정보중 등록된 액션/메시지를 수신하는 컴포넌트 입니다.
+> BroadcastReceiver 는 안드로이드 4대 컴퍼넌트중 하나로 기기에서 발생하는 브로드캐스트 정보중 등록된 액션/메시지를 수신하는 컴포넌트 이다.
 > 
 
 https://github.com/woowacourse-study/2025-mondroid-study/discussions/15
 
 ![image.png](images/image_2.png)
 
-> 앱 외부로부터 민감한 브로드캐스트를 수신하거나 송신할 경우 보안 위험이 있음. 이 경우 권한 부여 (permission), LocalBroadcastManager, Context.sendBroadcast(Intent, permission) 등을 사용해야 합니다.
+> 앱 외부로부터 민감한 브로드캐스트를 수신하거나 송신할 경우 보안 위험이 있음. 이 경우 권한 부여 (permission), LocalBroadcastManager, Context.sendBroadcast(Intent, permission) 등을 사용해야 한다.
 > 
 
 ![image.png](images/image_3.png)

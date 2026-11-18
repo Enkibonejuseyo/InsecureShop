@@ -1,6 +1,5 @@
 # [InsecureShop] 18. Insecure Data Storage (안전하지 않은 데이터 저장)
 
-- **작성자:** 
 - **취약점 유형:** Insecure Data Storage
 - **사용 도구:** JADX / ADB
 
@@ -9,7 +8,7 @@
 ## 1. Description (문제 개요)
 
 > The app stores user credentials locally without encrypting them.
-앱이 사용자 인증 정보를 암호화하지 않고 기기 내부에 저장합니다.
+앱이 사용자 인증 정보를 암호화하지 않고 기기 내부에 저장한다.
 > 
 
 ## 2. 분석 및 풀이 과정

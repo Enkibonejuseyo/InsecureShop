@@ -1,6 +1,5 @@
 # [InsecureShop] 2. Insufficient URL Validation (불충분한 URL 검증)
 
-- **작성자:** 
 - **취약점 유형:** Insufficient URL Validation
 - **사용 도구:** JADX / ADB
 
@@ -9,7 +8,7 @@
 ## 1. Description (문제 개요)
 
 > Possible to load any arbitrary URL in webview via Deeplink.
-딥링크를 통해 웹뷰(WebView)에 임의의 URL을 로드하는 것이 가능합니다.
+딥링크를 통해 웹뷰(WebView)에 임의의 URL을 로드하는 것이 가능하다.
 > 
 
 ## 2. 분석 및 풀이 과정

@@ -1,6 +1,5 @@
 # [InsecureShop] 11. Insecure use of FilePaths in FileProvider (FileProvider의 안전하지 않은 FilePaths 사용)
 
-- **작성자:** 
 - **취약점 유형:** Insecure FileProvider Paths
 - **사용 도구:** JADX / ADB / Android Studio
 
@@ -10,7 +9,7 @@
 
 ```xml
 The use of wide file sharing declaration can be used to access root directory via content Provider.
-광범위한 파일 공유 선언을 사용하면 Content Provider를 통해 루트 디렉터리에 접근할 수 있습니다.
+광범위한 파일 공유 선언을 사용하면 Content Provider를 통해 루트 디렉터리에 접근할 수 있다.
 ```
 
 ## 2. 분석 및 풀이 과정

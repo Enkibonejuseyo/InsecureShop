@@ -1,6 +1,5 @@
 # [InsecureShop] 19. Insecure Logging (안전하지 않은 로깅)
 
-- **작성자:** 
 - **취약점 유형:** Insecure Logging
 - **사용 도구:** JADX / ADB
 
@@ -10,7 +9,7 @@
 
 User credentials are leaked in logcat. Only attackers with physical access to the device can access this information.
 
-> 사용자 자격 증명이 logcat에 노출됩니다. 이 정보는 기기에 물리적으로 접근할 수 있는 공격자만 확인할 수 있습니다.
+> 사용자 자격 증명이 logcat에 노출된다. 이 정보는 기기에 물리적으로 접근할 수 있는 공격자만 확인할 수 있다.
 > 
 
 ## 2. 분석 및 풀이 과정
@@ -30,7 +29,7 @@ https://i5i5.tistory.com/286
 > 
 > 
 > 
-> Android에서 Log Level은 다음의 순서를 따르고 있습니다. 또한, Android에서 default log level은 INFO로 설정되어있습니다.
+> Android에서 Log Level은 다음의 순서를 따르고 있다. 또한, Android에서 default log level은 INFO로 설정되어 있다.
 > 
 > **VERBOSE < DEBUG < INFO < WARN < ERROR <ASSERT**
 > 

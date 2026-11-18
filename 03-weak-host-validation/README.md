@@ -1,6 +1,5 @@
 # [InsecureShop] 3. Weak Host Validation Check (취약한 호스트 검증)
 
-- **작성자:** 
 - **취약점 유형:** Weak Host Validation
 - **사용 도구:** JADX / ADB
 

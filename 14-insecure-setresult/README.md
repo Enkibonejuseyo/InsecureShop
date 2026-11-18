@@ -1,6 +1,5 @@
 # [InsecureShop] 14. Insecure Implementation of SetResult in Exported Activity (내보낸 액티비티의 안전하지 않은 SetResult 구현)
 
-- **작성자:** 
 - **취약점 유형:** Insecure SetResult in Exported Activity
 - **사용 도구:** JADX / ADB / Android Studio
 
@@ -10,7 +9,7 @@
 
 The insecure implementation used in ResultActivity can be used to access arbitrary content providers.
 
-> ResultActivity의 안전하지 않은 구현을 이용하면 임의의 Content Provider에 접근할 수 있습니다.
+> ResultActivity의 안전하지 않은 구현을 이용하면 임의의 Content Provider에 접근할 수 있다.
 > 
 
 ## 2. 분석 및 풀이 과정

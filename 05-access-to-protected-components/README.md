@@ -1,6 +1,5 @@
 # [InsecureShop] 5. Access to Protected Components (보호된 컴포넌트 접근)
 
-- **작성자:** 
 - **취약점 유형:** Access to Protected Components
 - **사용 도구:** JADX / ADB / Android Studio
 
@@ -9,7 +8,7 @@
 ## 1. Description (문제 개요)
 
 > The app takes an embedded Intent and passes it to method like startActivity. This allows any third party app to launch any protected component.
-앱이 전달받은 Intent를 `startActivity` 같은 메서드에 넘깁니다. 이로 인해 서드파티 앱이 원래 접근할 수 없어야 하는 보호된 컴포넌트를 임의로 실행할 수 있습니다.
+앱이 전달받은 Intent를 `startActivity` 같은 메서드에 넘긴다. 이로 인해 서드파티 앱이 원래 접근할 수 없어야 하는 보호된 컴포넌트를 임의로 실행할 수 있다.
 > 
 
 ## 2. 분석 및 풀이 과정
@@ -205,7 +204,7 @@ PrivateActivity 실행해서 url 값으로 `https://www.naver.com` 연결해라
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="버튼을 누르면 중첩 Intent를 전달합니다."
+            android:text="버튼을 누르면 중첩 Intent를 전달한다."
             android:textSize="16sp"/>
     
     </LinearLayout>
@@ -253,7 +252,7 @@ class MainActivity : AppCompatActivity() {
 
             try {
                 startActivity(outerIntent)
-                resultText.text = "WebView2Activity에 중첩 Intent를 전달했습니다."
+                resultText.text = "WebView2Activity에 중첩 Intent를 전달했다."
             } catch (e: Exception) {
                 resultText.text =
                     "실행 실패\n${e.javaClass.simpleName}: ${e.message}"
