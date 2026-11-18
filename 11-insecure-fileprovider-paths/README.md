@@ -2,6 +2,7 @@
 
 - **취약점 유형:** Insecure FileProvider Paths
 - **사용 도구:** JADX / ADB / Android Studio
+- **CWE:** CWE-22 (Path Traversal)
 
 ---
 
@@ -596,6 +597,6 @@ public class MainActivity extends AppCompatActivity {
 - 풀이 과정에서 어려웠던 점
     - file_provider 소스코드가 너무 길어서 분석에 시간을 너무 많이 썼다
 
-**OWASP Mobile Top 10 (2024):**
+**OWASP Mobile Top 10 (2024):** M8 – Security Misconfiguration (보안 구성 오류)
 
 - M8: Security Misconfiguration

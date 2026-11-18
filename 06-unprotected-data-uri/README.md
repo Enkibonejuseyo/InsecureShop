@@ -2,6 +2,7 @@
 
 - **취약점 유형:** Unprotected Data URIs
 - **사용 도구:** JADX / ADB / Android Studio
+- **CWE:** CWE-20 (Improper Input Validation)
 
 ---
 
@@ -11,13 +12,11 @@ PrivateActivity에 Extra로 받은 url을 아무 검증없이 webview.loadUrl로
 
 ## 2. 분석 및 풀이 과정
 
-[분석]
-
 5번 취약점을 진행하다가 PrivateActivity에 “url” Extra를 전달하면 아무 검증 없이 해당 url을 연결시키는 코드를 발견했다.
 
 setJavaScriptEnabled(true)와 setAllowUniversalAccessFromFileURLS(true)로 인해 더 취약하다.
 
-```sql
+```java
 **[PrivateActivity]**
 
 protected void onCreate(Bundle savedInstanceState) {
@@ -51,11 +50,9 @@ protected void onCreate(Bundle savedInstanceState) {
 }
 ```
 
-[풀이과정]
-
 5번 취약점에서 진행한 앱에 코드를 추가해서 사용했다. PrivateActivity를 부를 때 putExtra를 통해 url값도 같이 넘겼다.
 
-```sql
+```java
 **[Test App2 - MainActivity.kt]**
 
 package com.example.protected_components2
@@ -135,4 +132,4 @@ class MainActivity : AppCompatActivity() {
 
 ## 4. 회고
 
-- **OWASP Mobile Top 10 (2024): m4(미검증 url 실행), m8(불안정한 설정)**
+**OWASP Mobile Top 10 (2024):** M4 – Insufficient Input/Output Validation (불충분한 입출력 검증)

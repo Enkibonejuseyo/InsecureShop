@@ -2,16 +2,17 @@
 
 - **취약점 유형:** Implicit Intent Broadcast of Sensitive Data
 - **사용 도구:** JADX / BlueStacks / Android Studio
+- **CWE:** CWE-927 (Use of Implicit Intent for Sensitive Communication)
 
 ---
 
 ## 1. Description (문제 개요)
 
+> The use of Implicit intent can allow third-party apps to steal credentials.
+
 암묵적 인텐트를 사용하면 제3자 앱이 자격 증명을 탈취할 수 있다.
 
 ## 2. 분석 및 풀이 과정
-
-[분석]
 
 제목에서 힌트가 되는 단어 : 브로드캐스트 / 전송 / 암묵적 인텐트
 
@@ -99,8 +100,6 @@ public final void onSendData(View view) {
 
 ![image.png](images/image_2.png)
 
-[풀이과정]
-
 메인 액티비티가 생성되면 대기중.. 이라는 안내문구를 TextView 형식의 logView에 띄운다. 그리고 IntentFilter형식의 filter객체를 만들어 어떤 액션을 받을지 지정한다.  ContextCompat.registerReceiver()함수를 사용해서 조건에 만족하는 브로드캐스트를 받으려하는 객체가 있다고 시스템에게 알려준다. 함수의 파라미터로는[컨텍스트 ,브로드캐스트가 도착하면 호출할 리시버 객체, 어떤 브로드캐스트를 받을지 거르는 필터, 다른앱이 보내는 브로드캐스트도 받을지] 를 사용한다.
 
 필터에 맞는 브로드캐스트가 도착하면 시스템이 receiver의 onReceive()를 호출한다. 그러면 리시버는 넘겨받은 intent에서 Extra(username,password)를 logView에 추가한다.
@@ -187,4 +186,4 @@ Test App을 `com.insecureshop.action.BROADCAST` 액션에 대한 수신 대기 �
 - 새롭게 알게 된 개념이나 기술
     - Broadcast를 다른 앱에 보내거나 다른 앱에서 받을 수 있다.
 
-**OWASP Mobile Top 10 (2024): m8(잘못된 컴포넌트 간 통신 구성),m1(자격증명 누출)**
+**OWASP Mobile Top 10 (2024):** M8 – Security Misconfiguration (보안 구성 오류)

@@ -2,6 +2,7 @@
 
 - **취약점 유형:** Insecure Data Storage
 - **사용 도구:** JADX / ADB
+- **CWE:** CWE-312 (Cleartext Storage of Sensitive Information)
 
 ---
 
@@ -80,4 +81,4 @@ cat Prefs.xml
 
 ## 4. 회고
 
-**OWASP Mobile Top 10 (2024): M9 – Insecure Data Storage**
+**OWASP Mobile Top 10 (2024):** M9 – Insecure Data Storage (안전하지 않은 데이터 저장)

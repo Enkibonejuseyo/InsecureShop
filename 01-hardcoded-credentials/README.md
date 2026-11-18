@@ -1,11 +1,14 @@
 # [InsecureShop] 1. Hardcoded Credentials (하드코딩된 자격 증명)
 
-- **취약점 유형:** Hardcoded Credentials (CWE-798)
+- **취약점 유형:** Hardcoded Credentials
 - **사용 도구:** JADX
+- **CWE:** CWE-798 (Use of Hard-coded Credentials)
 
 ---
 
 ## 1. Description (문제 개요)
+
+> Credentials are hardcoded somewhere that can be used to login to the application.
 
 로그인에 사용할 수 있는 자격 증명이 앱 내부에 하드코딩되어 있는 문제다. LoginActivity의 로그인 검증 로직이 서버 인증 없이, 앱 내부(Util 클래스)에 하드코딩된 계정 정보와 입력값을 비교하는 방식으로 동작한다. APK를 디컴파일하면 유효한 로그인 자격 증명을 바로 획득할 수 있다.
 
@@ -50,7 +53,7 @@ verifyUserNamePassword가 서버와 통신하지 않고, 같은 클래스의 get
 
 - 새롭게 알게 된 개념이나 기술: 클라이언트 내부에서만 이뤄지는 인증은 APK 디컴파일로 그대로 추출·우회될 수 있다는 점.
 
-**OWASP Mobile Top 10 (2024):** M1 – Improper Credential Usage
+**OWASP Mobile Top 10 (2024):** M1 – Improper Credential Usage (부적절한 자격 증명 사용)
 
 ## 대응 방안
 

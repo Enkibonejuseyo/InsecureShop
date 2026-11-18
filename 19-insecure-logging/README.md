@@ -2,6 +2,7 @@
 
 - **취약점 유형:** Insecure Logging
 - **사용 도구:** JADX / ADB
+- **CWE:** CWE-532 (Insertion of Sensitive Information into Log File)
 
 ---
 
@@ -109,4 +110,4 @@ username, pw 가 로그에 찍히는 것을 알 수 있음
 
 ## 4. 회고
 
-- **OWASP Mobile Top 10 (2024): Security Misconfiguration**
+**OWASP Mobile Top 10 (2024):** M8 – Security Misconfiguration (보안 구성 오류)

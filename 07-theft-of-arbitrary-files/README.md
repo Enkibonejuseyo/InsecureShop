@@ -2,6 +2,7 @@
 
 - **취약점 유형:** Theft of Arbitrary Files
 - **사용 도구:** JADX / ADB / Android Studio
+- **CWE:** CWE-22 (Path Traversal)
 
 ---
 
@@ -799,7 +800,7 @@ ls -l /sdcard/insecureshop/
     - 코드 읽는게 아직 너무 미숙함
     - 이미 실행 중인 Activity에 Intent가 전달되어 `onCreate()`가 다시 실행되지 않는 문제를 겪었고, 앱을 재부티해서 해결함
 - 추가로 공부하고 싶은 내용
-- **OWASP Mobile Top 10 (2024):**
+**OWASP Mobile Top 10 (2024):** M8 – Security Misconfiguration (보안 구성 오류)
     - **M4: Insufficient Input/Output Validation (불충분한 입출력 검증)**
         - 외부 Intent로 전달받은 파일 URI를 적절히 검증하지 않고 사용하여 앱 내부 파일을 복사 가능
     - **M8: Security Misconfiguration (보안 설정 오류) — 연관 항목**

@@ -2,6 +2,7 @@
 
 - **취약점 유형:** Weak Host Validation
 - **사용 도구:** JADX / ADB
+- **CWE:** CWE-20 (Improper Input Validation)
 
 ---
 
@@ -95,7 +96,7 @@ ADB를 통해 전달한 Deep Link 역시 Android에서 URI로 처리된다.
 ## 4. 회고
 
 - 인코딩/디코딩을 생각하지 못해서 그 부분에서 시간을 좀 썼다
-- **OWASP Mobile Top 10 (2024): M4: Insufficient Input/Output Validation (불충분한 입출력 검증)**
+**OWASP Mobile Top 10 (2024):** M4 – Insufficient Input/Output Validation (불충분한 입출력 검증)
 
 > [https://owasp.github.io/www-project-mobile-top-10/2023-risks/m4-insufficient-input-output-validation.html](https://owasp.github.io/www-project-mobile-top-10/2023-risks/m4-insufficient-input-output-validation.html)
 >

@@ -1,7 +1,8 @@
 # [InsecureShop] 4. Arbitrary Code Execution (임의 코드 실행)
 
-- **취약점 유형:** Arbitrary Code Execution (CWE-470)
+- **취약점 유형:** Arbitrary Code Execution
 - **사용 도구:** JADX / ADB / Android Studio
+- **CWE:** CWE-470 (Unsafe Reflection)
 
 ---
 
@@ -286,4 +287,4 @@ id 명령어가 실행된 것을 확인할 수 있음
 ## 4. 회고
 
 - `createPackageContext()`외부 APK의 코드를 불러오는 과정.
-- **OWASP Mobile Top 10 (2024): M4: Insufficient Input/Output Validation**
+**OWASP Mobile Top 10 (2024):** M8 – Security Misconfiguration (보안 구성 오류)

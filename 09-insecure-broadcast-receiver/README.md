@@ -2,6 +2,7 @@
 
 - **취약점 유형:** Insecure Broadcast Receiver
 - **사용 도구:** JADX / ADB
+- **CWE:** CWE-925 (Improper Verification of Intent by Broadcast Receiver)
 
 ---
 
@@ -245,6 +246,6 @@ am broadcast -a com.insecureshop.CUSTOM_INTENT --es web_url https://google.com
 - 새롭게 알게 된 개념이나 기술 → 브로드캐스트를 받아서 전달하는데 왜 그렇게 설계하는지 모르겠음 어떤 기능이길래 그렇게 설계를 한건지? 억지로 취약하게 만든게 아닌가? 라는 생각이 들었음
 - 풀이 과정에서 어려웠던 점 → 함수가 너무 많음 커스텀 메서드에서 또 뭘 호출하는데 그것도 커스텀이야 → 끝이없음 심지어 내가 분석하고 있는게 헛걸음. 쓸데없는 삽질이었을수도있다는거임
 - 추가로 공부하고 싶은 내용 → 개념 공부가 많이 부족함을 느낌
-- **OWASP Mobile Top 10 (2024): Insufficient Input/Output Validation**
+**OWASP Mobile Top 10 (2024):** M8 – Security Misconfiguration (보안 구성 오류)
 
 **참고 자료** (필요시 추가)

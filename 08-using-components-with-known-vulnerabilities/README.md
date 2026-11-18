@@ -2,16 +2,17 @@
 
 - **취약점 유형:** Using Components with Known Vulnerabilities
 - **사용 도구:** JADX / ADB / Android Studio
+- **CWE:** CWE-1104 (Use of Unmaintained Third Party Components)
 
 ---
 
 ## 1. Description (문제 개요)
 
+> Identify the vulnerable components or libraries used in the app that can be used to send local files to a remote domain.
+
 앱에서 사용되는 취약한 구성 요소 또는 라이브러리를 식별하여 로컬 파일을 원격 도메인으로 유출할 수 있는지 확인한다.
 
 ## 2. 분석 및 풀이 과정
-
-[분석]
 
 취약한 구성요소 or 라이브러리
 * 라이브러리 : 여러 앱에서 공통으로 사용할 수 있는 기능을 재사용 가능하게 묶어둔 도구
@@ -410,8 +411,6 @@ SchemeHandlerFactory 클래스의 getInstance함수는 해당 클래스로 객�
 
 ---
 
-[풀이과정]
-
 분석한 내용을 토대로 InsecureShop의 UploadService를 외부에서 호출하는 악성 앱을 제작한다.
 
 악성 앱에서 `UploadTaskParameters`, `UploadFile`, `HttpUploadTaskParameters` 객체를 생성해 Intent에 담아 전송해야 한다. 그런데 이 클래스들은 InsecureShop APK 안에만 존재하므로 악성 앱에서는 직접 사용할 수 없다.  또한 Android의 Parcelable 역직렬화는 패키지명 + 클래스명으로 클래스를 찾기 때문에, 악성 앱에 **동일한 패키지명**으로 클래스를 복사해야 InsecureShop이 받는 쪽에서 정상적으로 역직렬화할 수 있다.
@@ -524,7 +523,7 @@ public class MainActivity extends Activity {
 - 풀이 과정에서 어려웠던 점
     - file:// 스킴 미지원으로 크래시 발생
     - Intent Action 미설정으로 서비스가 무반응이었던 문제
-- **OWASP Mobile Top 10 (2024): m4(외부 입력값 검증없이 실행)**
+**OWASP Mobile Top 10 (2024):** M2 – Inadequate Supply Chain Security (불충분한 공급망 보안)
 
 > 
 > 

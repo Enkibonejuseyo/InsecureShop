@@ -2,16 +2,17 @@
 
 - **취약점 유형:** Intercepting Implicit Intent (암묵적 인텐트 가로채기)
 - **사용 도구:** JADX / BlueStacks / Android Studio
+- **CWE:** CWE-927 (Use of Implicit Intent for Sensitive Communication)
 
 ---
 
 ## 1. Description (문제 개요)
 
+> The use of Implicit intent can allow third-party apps to load any arbitrary URL in webview.
+
 암묵적 인텐트를 사용하면 제3자 앱이 WebView에 임의의 URL을 로드시킬 수 있다.
 
 ## 2. 분석 및 풀이 과정
-
-[분석]
 
 제목에서 힌트가 되는 단어 : 가로채기(Intercepting) / 암묵적 인텐트 / 임의의 URL / WebView
 
@@ -70,8 +71,6 @@ WebView2Activity의 onCreate를 보면 extra "url" 값을 아무런 검증 없�
 String data = getIntent().getExtras().getString("url");
 webview.loadUrl(data);
 ```
-
-[풀이과정]
 
 이번 취약점의 핵심은 WebView2Activity를 명시적으로 직접 부르는 것이 아니라(그건 암묵적 인텐트를 쓰지 않으므로 이 문제의 범위가 아님), 앱 내부의 "브로드캐스트를 가로채서" 임의의 url로 WebView를 띄우는 것이다.
 
@@ -192,4 +191,4 @@ InsecureShop에 로그인한 뒤 상품 목록(ProductListActivity) 화면을 �
     - 발신(브로드캐스트) → 리시버 → 액티비티(WebView)로 이어지는 2단 구조이며, 취약점의 급소는 발신 지점이 아니라 url을 검증 없이 처리하는 수신 핸들러(WebView2Activity)이다.
     - intent-filter가 선언된 액티비티는 exported를 명시하지 않아도 자동으로 exported=true가 된다.
 
-**OWASP Mobile Top 10 (2024): m8(잘못된 컴포넌트 간 통신 구성), m4(불충분한 입력 검증)**
+**OWASP Mobile Top 10 (2024):** M8 – Security Misconfiguration (보안 구성 오류)

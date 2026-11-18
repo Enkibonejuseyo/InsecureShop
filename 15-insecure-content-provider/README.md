@@ -2,6 +2,7 @@
 
 - **취약점 유형:** Insecure Content Provider
 - **사용 도구:** JADX / ADB / Android Studio
+- **CWE:** CWE-926 (Improper Export of Android Application Components)
 
 ---
 
@@ -366,7 +367,7 @@ public class MainActivity extends Activity {
 ContentProvider에서 id/pw를 주는 경우가 뭐가 있을까? 
 다른 앱에서 id/pw를 필요로 해서 요청할 경우 → sso 연동? 굳이 id/pw를 주지 않고 쿠키를 넘겨주는 경우라도 세션 탈취의 위험성이 있어보임
 export=false 를 주게 되면 서비스적인 부분에서 해를 끼칠 수 있지 않을까 서비스를 막는 것 말고 다른 해결 방안이 있을 듯
-- **OWASP Mobile Top 10 (2024):** Security Misconfiguration
+**OWASP Mobile Top 10 (2024):** M8 – Security Misconfiguration (보안 구성 오류)
 
 > 참고 자료(필요시 추가)
 > 

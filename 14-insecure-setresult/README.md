@@ -2,6 +2,7 @@
 
 - **취약점 유형:** Insecure SetResult in Exported Activity
 - **사용 도구:** JADX / ADB / Android Studio
+- **CWE:** CWE-940 (Improper Verification of Source of a Communication Channel)
 
 ---
 
@@ -213,7 +214,7 @@ ResultActivity에서 `setResult(-1, getIntent());` 라는 부분이 있는데, �
 
 ## 4. 회고
 
-- **OWASP Mobile Top 10 (2024): Insufficient Input/Output Validation**
+**OWASP Mobile Top 10 (2024):** M8 – Security Misconfiguration (보안 구성 오류)
 
 **참고 자료** (필요시 추가)
 

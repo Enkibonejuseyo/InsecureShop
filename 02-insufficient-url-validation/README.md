@@ -2,6 +2,7 @@
 
 - **취약점 유형:** Insufficient URL Validation
 - **사용 도구:** JADX / ADB
+- **CWE:** CWE-939 (Improper Authorization in Handler for Custom URL Scheme)
 
 ---
 
@@ -281,7 +282,7 @@ adb를 통해 실행
 - mitigation
 - Deep Link 및 WebView 관련 취약점의 다른 공격 사례
 
-**OWASP Mobile Top 10 (2024):**
+**OWASP Mobile Top 10 (2024):** M4 – Insufficient Input/Output Validation (불충분한 입출력 검증)
 
 M8: Security Misconfiguration (보안 설정 오류)
 

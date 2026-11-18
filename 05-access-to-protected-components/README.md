@@ -2,6 +2,7 @@
 
 - **취약점 유형:** Access to Protected Components
 - **사용 도구:** JADX / ADB / Android Studio
+- **CWE:** CWE-940 (Improper Verification of Source of a Communication Channel)
 
 ---
 
@@ -413,4 +414,4 @@ WebView에서 https://www.naver.com 출력
 - Intent 안에 다른 Intent를 넣는 중첩 Intent 구조
 - `exported=false`도 외부 컴포넌트가 대신 실행하면 우회될 수 있음
 - 바깥쪽 Intent와 안쪽 Intent를 구분하는 부분이 어려웠음
-- **OWASP Mobile Top 10 (2024):** M4: Insufficient Input/Output Validation
+**OWASP Mobile Top 10 (2024):** M8 – Security Misconfiguration (보안 구성 오류)
