@@ -9,12 +9,12 @@
 ## 1. Description (문제 개요)
 
 > Possible to steal files from app's local storage via ChooserActivity.
-ChooserActivity를 통해 앱의 로컬 저장소에 있는 임의의 파일을 탈취할 수 있음.
+ChooserActivity를 통해 앱의 로컬 저장소에 있는 임의의 파일을 탈취할 수 있습니다.
 > 
 
 ## 2. 분석 및 풀이 과정
 
-먼저 문제 설명에서 ChooserActivity를 통해 파일을 탈취할 수 있다고 하였으므로 ChooserActivity를 확인한다.
+먼저 문제 설명에서 ChooserActivity를 통해 파일을 탈취할 수 있다고 하였으므로 ChooserActivity를 확인합니다.
 
 ![image.png](images/image.png)
 
@@ -46,7 +46,7 @@ protected void onCreate(Bundle savedInstanceState) {
     
     부모 클래스로 부터 상속을 받음을 보여주는 이미지
     
-    다음와 같이 AppcompatActivity를 extends(상속) 받음
+    다음와 같이 AppcompatActivity를 extends(상속) 받습니다
     
     그래서 **부모 클래스의 onCreate() 메서드 호출 코드**
     
@@ -54,11 +54,11 @@ protected void onCreate(Bundle savedInstanceState) {
     
     Activity에 표시할 화면 레이아웃 지정
     
-    보통 저렇게 되어있으면 `res/layout/activity_chooser.xml` 이렇게 경로가 되어있음
+    보통 저렇게 되어있으면 `res/layout/activity_chooser.xml` 이렇게 경로가 되어있습니다
     
-    ![해당 경로에 가면 확인할 수 있음](images/image_2.png)
+    ![해당 경로에 가면 확인할 수 있습니다](images/image_2.png)
     
-    해당 경로에 가면 확인할 수 있음
+    해당 경로에 가면 확인할 수 있습니다
     
     그래서 `R.layout.activity_chooser`는 해당 레이아웃 리소스를 가리키는 코드이고, **ChooserActivity에서 사용할 화면 레이아웃을 설정하는 코드**임
     
@@ -70,9 +70,9 @@ protected void onCreate(Bundle savedInstanceState) {
     
 - **`Intrinsics.checkExpressionValueIsNotNull(intent, "intent");`**
     
-    쉽게 말해 <u>intent = null ?</u> 을 확인함
+    쉽게 말해 <u>intent = null ?</u> 을 확인합니다
     
-    그래서 intent가 null이면 예외를 발생시킨다!
+    그래서 intent가 null이면 예외를 발생시킵니다!
     
 </aside>
 
@@ -111,7 +111,7 @@ if (intent.getExtras() != null) {
     }
     ```
     
-    예를 들어 [1] 코드가 이렇게 되어있으면 bundle에는 [2] 코드 처럼 데이터가 들어있음.
+    예를 들어 [1] 코드가 이렇게 되어있으면 bundle에는 [2] 코드 처럼 데이터가 들어있습니다.
     
     데이터를 꺼낼 때는
     
@@ -120,7 +120,7 @@ if (intent.getExtras() != null) {
     int age = bundle.getInt("age");
     ```
     
-    쉽게 말해 put으로 넣고 get으로 꺼낸다
+    쉽게 말해 put으로 넣고 get으로 꺼냅니다
     
 - **`if (intent.getExtras() != null) {`**
     
@@ -199,11 +199,11 @@ uri, "Uri.fromFile(File(uri.toString()))"
 
 - **`makeTempCopy(uri, getFilename(uri));`**
     
-    `getFilename(uri)` 와 `makeTempCopy()` 두 메서드가 있음
+    `getFilename(uri)` 와 `makeTempCopy()` 두 메서드가 있습니다
     
     - `getFilename(uri)`
         
-        uri를 인자로 받아 파일 이름을 가져오게함
+        uri를 인자로 받아 파일 이름을 가져오게합니다
         
     - `makeTempCopy()`
         
@@ -237,7 +237,7 @@ private final Uri makeTempCopy(Uri fileUri, String original_filename) {
     try {
 ```
 
-onCreate() 메서드 분석할 때 말했듯 makeTempCopy는  두 인자를 받는 메서드임
+onCreate() 메서드 분석할 때 말했듯 makeTempCopy는  두 인자를 받는 메서드입니다
 
 `fileUri` :  복사할 원본 파일의 URI
 `original_filename` : 복사할 파일 이름
@@ -305,7 +305,7 @@ String path = sb.toString();
 외부 저장소 예시가 이거로 가정 
 `/storage/emulated/0` 
 
-이후 append()를 통해 세 가지 문자열을 순서대로 연결함
+이후 append()를 통해 세 가지 문자열을 순서대로 연결합니다
 
 1. `getAbsolutePath()` → 외부 저장소의 절대 경로
 2. `File.separator` → 경로 구분자 `/`
@@ -343,7 +343,7 @@ fileTemp.createNewFile();
 Uri uriFromFile = Uri.fromFile(fileTemp);
 ```
 
-쉽게 말해 경로랑 파일이름 조합해서 File 객체 생성함.
+쉽게 말해 경로랑 파일이름 조합해서 File 객체 생성합니다.
 
 예를 들어 파일 이름이 `test.txt` 라면 이렇게 만들어짐  경로/파일이름
 `/storage/emulated/0/insecureshop/test.txt`
@@ -401,7 +401,7 @@ InputStream이 null이면 → len에 null 저장
 
 - **`if (len == null || len.intValue() != -1) {`**
     
-    `-1?` : read()가 파일 끝에 도달하면 -1을 반환함 → 파일 끝에 도달하지 않았다가 조건임
+    `-1?` : read()가 파일 끝에 도달하면 -1을 반환함 → 파일 끝에 도달하지 않았다가 조건입니다
     
     **len이 null이거나 파일 끝에 도달하지 않았다 ⇒ if 문 실행**
     
@@ -502,7 +502,7 @@ if (Intrinsics.areEqual(scheme, "content")) {
 
 - **`if (Intrinsics.areEqual(scheme, "content")) {`**
     
-    이 코드는 먼저 scheme ≠ file 일 경우임
+    이 코드는 먼저 scheme ≠ file 일 경우입니다
     
     scheme이 **content**라면 
     (`content://` : URI는 Android에서 `ContentProvider`를 통해 데이터를 참조할 때 사용하는 URI 형식)
@@ -570,13 +570,13 @@ if (cursor != null && cursor.getCount() != 0) {
 - 기타 경우 처리 → 파일 이름을 추출하지 못하면 `null` 반환
 
 > `getFilename()`은 전달받은 URI의 Scheme을 확인하여 `file://` 형식이면 경로의 마지막 부분을 파일 이름으로 반환.
-`content://` 형식이면 `ContentResolver`를 통해 `_display_name` 값을 조회하여 반환하는 메서드임. 
+`content://` 형식이면 `ContentResolver`를 통해 `_display_name` 값을 조회하여 반환하는 메서드입니다. 
 파일 이름을 추출하지 못한 경우에는 `null`을 반환
 > 
 
 ### 취약점 분석
 
-이 문제의 핵심은 `ChooserActivity`가 외부에서 전달받은 파일 경로를 어떻게 처리하는가 → 앱 내부 저장소에 존재하는 파일을 외부 저장소로 복사할 수 있다임
+이 문제의 핵심은 `ChooserActivity`가 외부에서 전달받은 파일 경로를 어떻게 처리하는가 → 앱 내부 저장소에 존재하는 파일을 외부 저장소로 복사할 수 있다는 것입니다
 
 먼저 외부 앱에서 `ChooserActivity`를 실행할 수 있는지 확인하기 위해 `AndroidManifest.xml`에서 해당 Activity의 선언 부분을 확인
 
@@ -603,13 +603,13 @@ if (cursor != null && cursor.getCount() != 0) {
 </activity>
 ```
 
-해당 코드를 보면 `android:exported` 속성이 명시되어 있지 않음
+해당 코드를 보면 `android:exported` 속성이 명시되어 있지 않습니다
 
  멘티가 준 자료를 참고해보면
 
 ![image.png](images/image_3.png)
 
-처음에는 `exported` 속성이 없으므로 외부에서 실행할 수 없다고 생각했음.
+처음에는 `exported` 속성이 없으므로 외부에서 실행할 수 없다고 생각했습니다.
 
 하지만 관련 자료를 확인하면서 안드로이드의 Activity 설정을 확인한 결과 `intent-filter`가 존재하는 경우 기본적으로 `exported=true`로 처리될 수 있다는 것을 알게 됨
 
@@ -622,25 +622,25 @@ if (cursor != null && cursor.getCount() != 0) {
 - `android.intent.action.VIEW`: 데이터 조회 요청
 - `android.intent.action.SEND`: 데이터 공유 요청
 
-또한 `intent-filter`를 보면 `ACTION_VIEW`와 `ACTION_SEND` 요청을 처리하도록 선언되어 있으며, `text/*`, `image/*` 등 여러 mimetype을 허용하고 있음
+또한 `intent-filter`를 보면 `ACTION_VIEW`와 `ACTION_SEND` 요청을 처리하도록 선언되어 있으며, `text/*`, `image/*` 등 여러 mimetype을 허용하고 있습니다
 
-특히 `ACTION_SEND`를 통해 파일 URI를 포함한 Intent를 전달할 수 있다는 점에 주목함
+특히 `ACTION_SEND`를 통해 파일 URI를 포함한 Intent를 전달할 수 있다는 점에 주목합니다
 
-따라서 `ChooserActivity`가 외부 호출을 허용하는 상태라면, 외부에서도 파일 URI를 전달하여 앞서 분석한 파일 복사 기능을 실행하도록 유도가 가능함
+따라서 `ChooserActivity`가 외부 호출을 허용하는 상태라면, 외부에서도 파일 URI를 전달하여 앞서 분석한 파일 복사 기능을 실행하도록 유도가 가능합니다
 
 앞서 분석한 `onCreate()` 메서드에서는 Intent의 `android.intent.extra.STREAM`에 포함된 URI를 추출 → 해당 URI를 `makeTempCopy()` 메서드에 전달
 
 여기서 문제는 **외부에서 전달된 파일 경로가 접근을 허용해도 되는 경로인지 확인하는 검증 과정이 없다**는 점
 
-외부 호출자가 `STREAM`에 임의의 파일 경로를 지정이 가능하면, `ChooserActivity`는 해당 파일이 앱 내부 저장소에 존재하는 파일인지 확인하지 않고 복사를 시도함
+외부 호출자가 `STREAM`에 임의의 파일 경로를 지정이 가능하면, `ChooserActivity`는 해당 파일이 앱 내부 저장소에 존재하는 파일인지 확인하지 않고 복사를 시도합니다
 
-일반적으로 다른 앱은 InsecureShop의 내부 저장소인 `/data/data/com.insecureshop/`에 직접 접근할 수 없음
+일반적으로 다른 앱은 InsecureShop의 내부 저장소인 `/data/data/com.insecureshop/`에 직접 접근할 수 없습니다
 
-하지만 `ChooserActivity`는 InsecureShop 앱의 구성 요소이므로 앱 자신에게 허용된 파일 접근 권한을 사용할 수 있음
+하지만 `ChooserActivity`는 InsecureShop 앱의 구성 요소이므로 앱 자신에게 허용된 파일 접근 권한을 사용할 수 있습니다
 
-이때 외부에서 전달한 경로가 InsecureShop의 내부 파일을 가리킨다면, 앱이 자신의 권한으로 해당 파일을 읽고 외부 저장소에 복사하는 문제가 발생할 수 있음.
+이때 외부에서 전달한 경로가 InsecureShop의 내부 파일을 가리킨다면, 앱이 자신의 권한으로 해당 파일을 읽고 외부 저장소에 복사하는 문제가 발생할 수 있습니다.
 
-즉 **외부 호출자가 직접 접근할 수 없는 파일을 InsecureShop이 대신 읽고 복사하도록 유도**할 수 있다는 것이 핵심 취약점임
+즉 **외부 호출자가 직접 접근할 수 없는 파일을 InsecureShop이 대신 읽고 복사하도록 유도**할 수 있다는 것이 핵심 취약점입니다
 
 지금까지 분석한 내용을 바탕으로 <u>예상</u>되는 취약점 흐름
 
@@ -651,7 +651,7 @@ if (cursor != null && cursor.getCount() != 0) {
 5. InsecureShop이 자신의 권한으로 내부 파일 읽기 시도
 6. 읽어온 파일 데이터를 외부 저장소의 `insecureshop` 디렉터리에 복사 시도
 
-외부에서 전달한 파일 경로를 신뢰해 처리하기 때문에 앱 내부 저장소에 존재하는 파일이 외부 저장소로 복사될 가능성이 있음
+외부에서 전달한 파일 경로를 신뢰해 처리하기 때문에 앱 내부 저장소에 존재하는 파일이 외부 저장소로 복사될 가능성이 있습니다
 
 다만 외부 저장소에 복사된 파일을 다른 앱에서 실제로 읽을 수 있는지는 잘 모름
 
@@ -667,18 +667,18 @@ cd /data/data/com.insecureshop
 find . -type f
 ```
 
-`find . -type f` 를 실행한 결과 `cache` 등의 디렉터리에 파일이 많이 존재하여 분석이 어려웠음
+`find . -type f` 를 실행한 결과 `cache` 등의 디렉터리에 파일이 많이 존재하여 분석이 어려웠습니다
 
-따라서 파일을 한 번에 검색말고 디렉터리별로 접근하여 확인하는 방식으로 변경함
+따라서 파일을 한 번에 검색말고 디렉터리별로 접근하여 확인하는 방식으로 변경합니다
 
 ![image.png](images/image_6.png)
 
 그중 `shared_prefs` 디렉터리를 확인
 
-`shared_prefs`는 안드로이드의 `SharedPreferences`를 이용해 저장된 데이터가 XML 파일 형태로 존재할 수 있는 디렉터리임
+`shared_prefs`는 안드로이드의 `SharedPreferences`를 이용해 저장된 데이터가 XML 파일 형태로 존재할 수 있는 디렉터리입니다
 
 앱 설정이나 로그인 상태 등의 정보가 저장될 수 있어 내부 파일 접근 취약점 검증 대상으로 사용.
-(근데 아무 파일이나 해도 상관 없음. 어차피 외부의 복사되는 것을 보려고 하는 것이기 때문)
+(근데 아무 파일이나 해도 상관 없습니다. 어차피 외부의 복사되는 것을 보려고 하는 것이기 때문)
 
 다음 명령어를 실행해 파일 목록이랑 권한 확인
 `ll shared_prefs/` 
@@ -690,7 +690,7 @@ find . -type f
 **2. 복사 파일 선정**
 
 확인한 파일 중 `Prefs.xml`을 복사 대상으로 선정
-(다른 파일도 상관 없음)
+(다른 파일도 상관 없습니다)
 
 1. InsecureShop 앱 내부 저장소에 존재하는 파일
 2. 파일 접근 권한 제한되어있어 다른 앱에서 직접 읽기 불가
@@ -700,7 +700,7 @@ find . -type f
 
 ![image.png](images/image_8.png)
 
-other에게 접근 권한 없는 것 확인 → 일반적인 다른 앱은 해당 파일 읽을 수 없음
+other에게 접근 권한 없는 것 확인 → 일반적인 다른 앱은 해당 파일 읽을 수 없습니다
 
 해당 파일 경로 :
 
@@ -708,7 +708,7 @@ other에게 접근 권한 없는 것 확인 → 일반적인 다른 앱은 해�
 
 **3. 원본 파일이랑 sha256 비교**
 
-복사 정상적으로 이루어 졌는지 확인용임
+복사 정상적으로 이루어 졌는지 확인용입니다
 
 ![image.png](images/image_9.png)
 
@@ -719,7 +719,7 @@ other에게 접근 권한 없는 것 확인 → 일반적인 다른 앱은 해�
 ChooserActivity 실행해 내부 파일 복사 시도
 
 이때 root권한으로 복사하는게 아니라 자기 권한으로 복사를 시도해야 함
-(root 권한으로 시도하면 취약점 없어도 파일 읽을 수 있음)
+(root 권한으로 시도하면 취약점 없어도 파일 읽을 수 있습니다)
 
 일반 adb 쉘에서 다음 명령어 실행
 
@@ -728,24 +728,24 @@ ChooserActivity 실행해 내부 파일 복사 시도
 - `-n` : 실행할 activity 지정
 - `--eu` : URI 형태 데이터 전달
 
-`-eu` 옵션은 o`nCreate()` 메서드에서 `getParcelableExtra("android.intent.extra.STREAM")`을 통해 URI 객체를 가져오도록 구현되어 있음. 
-즉 `ChooserActivity`가 처리하는 형식에 맞춰 `Prefs.xml`의 경로를 전달함
+`-eu` 옵션은 o`nCreate()` 메서드에서 `getParcelableExtra("android.intent.extra.STREAM")`을 통해 URI 객체를 가져오도록 구현되어 있습니다. 
+즉 `ChooserActivity`가 처리하는 형식에 맞춰 `Prefs.xml`의 경로를 전달합니다
 
 ![image.png](images/image_10.png)
 
- `ChooserActivity`를 대상으로 `ACTION_SEND` 실행 요청이 전달되었음. 단, 이 메시지는 Activity 실행 요청 결과이므로 실제 파일 복사가 성공했는지는 별도로 확인해야 함
+ `ChooserActivity`를 대상으로 `ACTION_SEND` 실행 요청이 전달되었습니다. 단, 이 메시지는 Activity 실행 요청 결과이므로 실제 파일 복사가 성공했는지는 별도로 확인해야 함
 
 **5. 외부 저장소에서 복사 파일 확인**
 
-[앞서 분석한 `makeTempCopy()` 메서드](7%20Theft%20of%20Arbitrary%20(%EC%9E%84%EC%9D%98%EC%9D%98%20%EB%8C%80%EC%83%81%20%ED%83%88%EC%B7%A8)%203fc9a67ec5fd80ff928eea7b9737f107.md)에서 외부 저장소에 `insecureshop` 디렉터리를 생성하고, 해당 경로에 파일을 복사하도록 구현되어 있었음
+[앞서 분석한 `makeTempCopy()` 메서드](7%20Theft%20of%20Arbitrary%20(%EC%9E%84%EC%9D%98%EC%9D%98%20%EB%8C%80%EC%83%81%20%ED%83%88%EC%B7%A8)%203fc9a67ec5fd80ff928eea7b9737f107.md)에서 외부 저장소에 `insecureshop` 디렉터리를 생성하고, 해당 경로에 파일을 복사하도록 구현되어 있었습니다
 
-일반적인 안드로이드 에뮬레이터에서 외부 저장소는 다음 경로에 해당함
+일반적인 안드로이드 에뮬레이터에서 외부 저장소는 다음 경로에 해당합니다
 
 ```
 /storage/emulated/0
 ```
 
-또한 `/sdcard`는 일반적으로 동일한 저장소를 가리키므로, 복사본의 예상 경로는 다음과 같음
+또한 `/sdcard`는 일반적으로 동일한 저장소를 가리키므로, 복사본의 예상 경로는 다음과 같습니다
 
 ```
 /sdcard/insecureshop/Prefs.xml
@@ -763,11 +763,11 @@ ls -l /sdcard/insecureshop/
 
 ![image.png](images/image_12.png)
 
-`sha256sum` 실행 결과 원본과 동일한 파일임을 알 수 있음
+`sha256sum` 실행 결과 원본과 동일한 파일임을 알 수 있습니다
 
 이를 통해 외부 저장소의 `Prefs.xml`이 원본 파일과 동일한 내용을 가지고 있다는 강한 증거를 확보
 
-따라서 단순히 파일 이름만 같은 빈 파일이 존재하는 것이 아니라, 원본 내부 파일의 내용이 외부 저장소에도 존재함을 확인할 수 있음
+따라서 단순히 파일 이름만 같은 빈 파일이 존재하는 것이 아니라, 원본 내부 파일의 내용이 외부 저장소에도 존재함을 확인할 수 있습니다
 
 **7. Exploit 결과**
 
@@ -789,7 +789,7 @@ ls -l /sdcard/insecureshop/
 **추가로 가능할 수 있는 것**
 
 - 내부에 민감한 값이 존재한다 → 정보 유출
-- 파일 탈취가 가능할 것 같다
+- 파일 탈취가 가능할 것 같습니다
 
 ## 4. 회고
 
@@ -797,11 +797,7 @@ ls -l /sdcard/insecureshop/
     - `android:exported`와 `intent-filter` 설정에 따라 Activity가 외부에서 실행될 수 있다는 것
     - ADB의 `am start`와 `--eu` 옵션을 이용해 Activity에 파일 URI를 전달하는 방법
 - 풀이 과정에서 어려웠던 점
-    - 코드 읽는게 아직 너무 미숙함
-    - 이미 실행 중인 Activity에 Intent가 전달되어 `onCreate()`가 다시 실행되지 않는 문제를 겪었고, 앱을 재부티해서 해결함
-- 추가로 공부하고 싶은 내용
+    - 코드 읽는게 아직 너무 미숙합니다
+    - 이미 실행 중인 Activity에 Intent가 전달되어 `onCreate()`가 다시 실행되지 않는 문제를 겪었고, 앱을 재부티해서 해결합니다
+
 **OWASP Mobile Top 10 (2024):** M8 – Security Misconfiguration (보안 구성 오류)
-    - **M4: Insufficient Input/Output Validation (불충분한 입출력 검증)**
-        - 외부 Intent로 전달받은 파일 URI를 적절히 검증하지 않고 사용하여 앱 내부 파일을 복사 가능
-    - **M8: Security Misconfiguration (보안 설정 오류) — 연관 항목**
-        - 외부에서 호출 가능한 Activity가 민감한 파일 복사 기능을 수행

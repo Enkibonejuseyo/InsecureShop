@@ -8,13 +8,13 @@
 
 ## 1. Description (문제 개요)
 
-PrivateActivity에 Extra로 받은 url을 아무 검증없이 webview.loadUrl로 실행시키는 코드가 있다.
+PrivateActivity에 Extra로 받은 url을 아무 검증없이 webview.loadUrl로 실행시키는 코드가 있습니다.
 
 ## 2. 분석 및 풀이 과정
 
-5번 취약점을 진행하다가 PrivateActivity에 “url” Extra를 전달하면 아무 검증 없이 해당 url을 연결시키는 코드를 발견했다.
+5번 취약점을 진행하다가 PrivateActivity에 “url” Extra를 전달하면 아무 검증 없이 해당 url을 연결시키는 코드를 발견했습니다.
 
-setJavaScriptEnabled(true)와 setAllowUniversalAccessFromFileURLS(true)로 인해 더 취약하다.
+setJavaScriptEnabled(true)와 setAllowUniversalAccessFromFileURLS(true)로 인해 더 취약합니다.
 
 ```java
 **[PrivateActivity]**
@@ -50,7 +50,7 @@ protected void onCreate(Bundle savedInstanceState) {
 }
 ```
 
-5번 취약점에서 진행한 앱에 코드를 추가해서 사용했다. PrivateActivity를 부를 때 putExtra를 통해 url값도 같이 넘겼다.
+5번 취약점에서 진행한 앱에 코드를 추가해서 사용했습니다. PrivateActivity를 부를 때 putExtra를 통해 url값도 같이 넘겼습니다.
 
 ```java
 **[Test App2 - MainActivity.kt]**
@@ -105,30 +105,30 @@ class MainActivity : AppCompatActivity() {
 }
 ```
 
-앱 실행 후 “https://www.google.com”을 Extra로 보내는 버튼(google)을 클릭하면 WebView로 구글이 열린다.
+앱 실행 후 “https://www.google.com”을 Extra로 보내는 버튼(google)을 클릭하면 WebView로 구글이 열립니다.
 
 ![풀이 예시 1 - google](images/google.gif)
 
 풀이 예시 1 - google
 
-앱 실행 후 “https://www.naver.com”을 Extra로 보내는 버튼(google)을 클릭하면 WebView가 Chrome으로 연결시켜 네이버가 열린다.
+앱 실행 후 “https://www.naver.com”을 Extra로 보내는 버튼(google)을 클릭하면 WebView가 Chrome으로 연결시켜 네이버가 열립니다.
 
 ![풀이 예시 2](images/naver.gif)
 
 풀이 예시 2
 
-검증되지 않은 url을 검사하지 않고 WebView로 여는 것까지 확인했지만 google은 WebView에서 바로 열리고 naver는 Chrome로 연결시키는 이유는 찾지 못했다.
+검증되지 않은 url을 검사하지 않고 WebView로 여는 것까지 확인했지만 google은 WebView에서 바로 열리고 naver는 Chrome로 연결시키는 이유는 찾지 못했습니다.
 
 ## 3. Impact (파급효과)
 
 **실제로 가능한 것**
 
-- 2번 취약점과 같이 앱 내부에 피싱사이트를 띄울 수 있다.
+- 2번 취약점과 같이 앱 내부에 피싱사이트를 띄울 수 있습니다.
 
 **추가로 가능할 수 있는 것**
 
-- JavaScript가 활성화 되어있어 세션/쿠키조작, 동적 피싱이 가능하다.
-- 파일 접근 속성이 활성화 되어있어 로컬 파일이 유출될 수 있다.
+- JavaScript가 활성화 되어있어 세션/쿠키조작, 동적 피싱이 가능합니다.
+- 파일 접근 속성이 활성화 되어있어 로컬 파일이 유출될 수 있습니다.
 
 ## 4. 회고
 

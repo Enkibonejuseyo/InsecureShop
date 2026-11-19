@@ -10,7 +10,7 @@
 
 The content provider can be accessed by any third-party app to steal user credentials.
 
-> 제3자 앱이 콘텐츠 제공자에 접근하여 사용자 자격 증명을 탈취할 수 있다.
+> 제3자 앱이 콘텐츠 제공자에 접근하여 사용자 자격 증명을 탈취할 수 있습니다.
 > 
 
 ## 2. 분석 및 풀이 과정
@@ -26,7 +26,7 @@ https://developer.android.com/guide/topics/providers/content-provider-basics?hl=
 > 
 > # **콘텐츠 제공자 기본사항**
 > 
-> 콘텐츠 제공자는 중앙 저장소로의 데이터 액세스를 관리한다. 제공자는 Android 애플리케이션의 일부이며, 대개 데이터 작업을 위한 고유의 UI를 제공한다. 그러나 콘텐츠 제공자는 기본적으로 다른 애플리케이션에서 사용하도록 설계되었다. 이들은 제공자 클라이언트 객체를 사용하여 제공자에 액세스한다. 제공자와 제공자 클라이언트는 함께 데이터에 일관된 표준 인터페이스를 제공하고, 여기에서는 프로세스 간 통신과 보안 데이터 액세스도 처리한다.
+> 콘텐츠 제공자는 중앙 저장소로의 데이터 액세스를 관리합니다. 제공자는 Android 애플리케이션의 일부이며, 대개 데이터 작업을 위한 고유의 UI를 제공합니다. 그러나 콘텐츠 제공자는 기본적으로 다른 애플리케이션에서 사용하도록 설계되었습니다. 이들은 제공자 클라이언트 객체를 사용하여 제공자에 액세스합니다. 제공자와 제공자 클라이언트는 함께 데이터에 일관된 표준 인터페이스를 제공하고, 여기에서는 프로세스 간 통신과 보안 데이터 액세스도 처리합니다.
 > 
 
 https://velog.io/@ows3090/Android-ContentProvider-%EA%B5%AC%ED%98%84-%EB%B0%8F-%EC%82%AC%EC%9A%A9%EB%B2%95
@@ -38,10 +38,10 @@ https://velog.io/@ows3090/Android-ContentProvider-%EA%B5%AC%ED%98%84-%EB%B0%8F-%
 > 
 > # ContentProvider란?
 > 
-> ContentProivider는 Activity, BroadcastReceiver, Service와 동일하게 안드로이드 애플리케이션을 구성하는 4대 구성요소 중 하나로 다른 애플리케이션의 데이터에 접근이 필요할 때 사용하게 되는 컴포넌트이다. 일반적으로 각 앱은 하나의 프로세스로 실행되며 자신의 프로세스에서 사용하는 데이터는 자신만 접근가능하도록 되어 있다. 하지만 사진첩에 있는 사진들을 가져오거나 연락처에 있는 연락처 정보들을 가져와야할 경우가 있다. 이 때 사진 앱에는 ContentProvider가 구현되어 있어 데이터를 다른 앱에서 사용할 수 있도록 통로를 제공해준다. 그리고 ContentProvider는 앱의 보안을 위해 생겨난 안드로이드 기본 구성요소이기 때문에 안드로이드 시스템에서 관리하며 Manifest 파일에 명시해줘야 시스템에서 알 수 있다.
+> ContentProivider는 Activity, BroadcastReceiver, Service와 동일하게 안드로이드 애플리케이션을 구성하는 4대 구성요소 중 하나로 다른 애플리케이션의 데이터에 접근이 필요할 때 사용하게 되는 컴포넌트입니다. 일반적으로 각 앱은 하나의 프로세스로 실행되며 자신의 프로세스에서 사용하는 데이터는 자신만 접근가능하도록 되어 있습니다. 하지만 사진첩에 있는 사진들을 가져오거나 연락처에 있는 연락처 정보들을 가져와야할 경우가 있습니다. 이 때 사진 앱에는 ContentProvider가 구현되어 있어 데이터를 다른 앱에서 사용할 수 있도록 통로를 제공해줍니다. 그리고 ContentProvider는 앱의 보안을 위해 생겨난 안드로이드 기본 구성요소이기 때문에 안드로이드 시스템에서 관리하며 Manifest 파일에 명시해줘야 시스템에서 알 수 있습니다.
 > 
 
-일단 `exported="true"`가 있음
+일단 `exported="true"`가 있습니다
 
 따라서 다른 앱에서 해당 프로바이더를 호출할 수 있을 것
 
@@ -53,7 +53,7 @@ https://velog.io/@ows3090/Android-ContentProvider-%EA%B5%AC%ED%98%84-%EB%B0%8F-%
     android:authorities="com.insecureshop.provider"/> # 프로바이더명 여기로 요청 보내야 함
 ```
 
-앱을 만들고, `com.insecureshop.provider`으로 요청을 보내게 만들면 될 것 같음
+앱을 만들고, `com.insecureshop.provider`으로 요청을 보내게 만들면 될 것 같습니다
 
 요청 형식이 있나? 
 
@@ -191,7 +191,7 @@ public Cursor query(Uri uri, String[] projection, String selection, String[] sel
 }
 ```
 
-username, password가 보임
+username, password가 보입니다
 
 if문을 보면 uriMatcher2.match(uri) 가 100이어야 함
 
@@ -218,7 +218,7 @@ https://posnopi13.tistory.com/18
 **authority → com.insecureshop.provider
 path → insecure
 code → 100**
-이 될 것이다. 
+이 될 것입니다. 
 
 그러니까 앞에서 100이 나와야 if문이 true가 되는데, com.insecureshop.provider/insecure 까지 맞춰져야 100이 될 것
 
@@ -231,8 +231,6 @@ content query --uri content://com.insecureshop.provider/insecure
 ![image.png](images/image_2.png)
 
 하지만 제3자 앱으로 크리덴셜을 탈취해야 하므로 제3자 앱이 요청을 보내야 할 것
-
-코덱스와함께함
 
 ```java
 package com.example.insecureshop_7;
@@ -353,20 +351,18 @@ public class MainActivity extends Activity {
 
 **실제로 가능한 것**
 
-- contentprovider에서 id, password를 제공하여 credential leak이 가능했다
+- contentprovider에서 id, password를 제공하여 credential leak이 가능했습니다
 
 **추가로 가능할 수 있는 것**
 
-스터핑이 가능해 보인다. 
-
-앱이 id/pw 받고 웹훅으로 fetch쏘면 탈취가능할듯
+스터핑이 가능해 보입니다. 
 
 ## 4. 회고
 
 - 새롭게 알게 된 개념이나 기술
-ContentProvider에서 id/pw를 주는 경우가 뭐가 있을까? 
-다른 앱에서 id/pw를 필요로 해서 요청할 경우 → sso 연동? 굳이 id/pw를 주지 않고 쿠키를 넘겨주는 경우라도 세션 탈취의 위험성이 있어보임
-export=false 를 주게 되면 서비스적인 부분에서 해를 끼칠 수 있지 않을까 서비스를 막는 것 말고 다른 해결 방안이 있을 듯
+    - ContentProvider가 자격 증명을 직접 반환하도록 설계하는 것은 위험하며, id/pw 대신 쿠키를 넘기더라도 세션 탈취 위험이 남는다는 점을 확인했습니다.
+    - exported=false로 차단하면 정상적인 서비스 연동까지 막힐 수 있어, 단순 차단 외의 보완 방안을 추가로 검토할 필요가 있습니다.
+
 **OWASP Mobile Top 10 (2024):** M8 – Security Misconfiguration (보안 구성 오류)
 
 > 참고 자료(필요시 추가)

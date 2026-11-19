@@ -15,9 +15,9 @@ The use of wide file sharing declaration can be used to access root directory vi
 
 ## 2. 분석 및 풀이 과정
 
-문제의 키워드는 광범위한 파일 공유 선언, content provider, 루트 디렉터리 접근이다
+문제의 키워드는 광범위한 파일 공유 선언, content provider, 루트 디렉터리 접근입니다
 
-가장 먼저 provider를 확인한다
+가장 먼저 provider를 확인합니다
 
 ```xml
 <!-- AndroidManifest.xml -->
@@ -37,31 +37,31 @@ The use of wide file sharing declaration can be used to access root directory vi
 </provider>
 ```
 
-두 개의 provider가 있는 것을 볼 수 있다
+두 개의 provider가 있는 것을 볼 수 있습니다
 
-여기서 상단의 `InsecureShopProvider`는 문제 15번에서 사용되었고, 해당 문제는 파일 공유 선언이 문제이기 때문에 `meta-data`가 있는 하단의 provider를 분석한다
+여기서 상단의 `InsecureShopProvider`는 문제 15번에서 사용되었고, 해당 문제는 파일 공유 선언이 문제이기 때문에 `meta-data`가 있는 하단의 provider를 분석합니다
 
-`exported="false"` 로 외부에서 호출해 provider를 사용할 수 없게 되어 있다
+`exported="false"` 로 외부에서 호출해 provider를 사용할 수 없게 되어 있습니다
 
-`grantUriPermissions="true"` 로 제공자의 범위 내에 있는 모든 데이터에 권한 관할을 부여할 수 있다
+`grantUriPermissions="true"` 로 제공자의 범위 내에 있는 모든 데이터에 권한 관할을 부여할 수 있습니다
 
 ![[https://developer.android.com/guide/topics/manifest/grant-uri-permission-element?hl=ko](https://developer.android.com/guide/topics/manifest/grant-uri-permission-element?hl=ko)](11%20Insecure%20use%20of%20FilePaths%20in%20FileProvider(FileP/image.png)
 
 [https://developer.android.com/guide/topics/manifest/grant-uri-permission-element?hl=ko](https://developer.android.com/guide/topics/manifest/grant-uri-permission-element?hl=ko)
 
-아래의 이미지를 보면 `meta-data`에서 원하는 디렉터리를 지정하는 xml 파일을 가리킨다고 한다
+아래의 이미지를 보면 `meta-data`에서 원하는 디렉터리를 지정하는 xml 파일을 가리킨다고 합니다
 
 ![[https://developer.android.com/training/secure-file-sharing/setup-sharing?hl=ko](https://developer.android.com/training/secure-file-sharing/setup-sharing?hl=ko)](11%20Insecure%20use%20of%20FilePaths%20in%20FileProvider(FileP/image%201.png)
 
 [https://developer.android.com/training/secure-file-sharing/setup-sharing?hl=ko](https://developer.android.com/training/secure-file-sharing/setup-sharing?hl=ko)
 
-`/res/xml/provider_paths.xml` 파일을 확인하면 root path가 설정된 것을 확인할 수 있다
+`/res/xml/provider_paths.xml` 파일을 확인하면 root path가 설정된 것을 확인할 수 있습니다
 
 ![image.png](images/image_2.png)
 
-정보들을 종합하면 외부에서 provider를 호출해 사용하지는 못하지만, 루트 디렉터리 범위 내에 있는 데이터에 대한 권한을 지정할 수 있다
+정보들을 종합하면 외부에서 provider를 호출해 사용하지는 못하지만, 루트 디렉터리 범위 내에 있는 데이터에 대한 권한을 지정할 수 있습니다
 
-다음으로 `fileprovider.java`를 확인한다
+다음으로 `fileprovider.java`를 확인합니다
 
 ```java
 package androidx.core.content;
@@ -381,7 +381,7 @@ public class FileProvider extends ContentProvider {
 }
 ```
 
-소스코드가 정말 길다..
+소스코드가 정말 깁니다..
 
 ```java
 interface PathStrategy {
@@ -406,7 +406,7 @@ public void attachInfo(Context context, ProviderInfo info) {
 }
 ```
 
-상속받은 값 중 context와 info를 불러와서 exported가 false인지, permission을 받았는지 확인한다
+상속받은 값 중 context와 info를 불러와서 exported가 false인지, permission을 받았는지 확인합니다
 
 ```java
 public static Uri getUriForFile(Context context, String authority, File file) throws XmlPullParserException, IOException {
@@ -438,15 +438,15 @@ public File getFileForUri(Uri uri) {
 }
 ```
 
-Uri를 받아서 `/`를 기준으로 자르고 앞부분은 `tag`, 뒷부분은 `path2`로 저장한다
+Uri를 받아서 `/`를 기준으로 자르고 앞부분은 `tag`, 뒷부분은 `path2`로 저장합니다
 
-이후 실제 파일을 가리키는 파일 객체를 만들고, `root`로 시작하는지 확인하고 상위 디렉터리로 탈출하는 공격을 막는다
+이후 실제 파일을 가리키는 파일 객체를 만들고, `root`로 시작하는지 확인하고 상위 디렉터리로 탈출하는 공격을 막습니다
 
-즉 여기서 fileprovider를 사용하고, 코드도 android에 내장된 기본 코드를 이용하기 때문에 문제되지 않을 수도 있었지만, meta-data에 포함된 provider_path의 절대경로 / 지정이 문제가 되는 것이다.
+즉 여기서 fileprovider를 사용하고, 코드도 android에 내장된 기본 코드를 이용하기 때문에 문제되지 않을 수도 있었지만, meta-data에 포함된 provider_path의 절대경로 / 지정이 문제가 되는 것입니다.
 
-그러면 이제 궁금한 것은 "이 프로바이더를 어디서 사용되고, 어떻게 악용되는지" 이다
+그러면 이제 궁금한 것은 "이 프로바이더를 어디서 사용되고, 어떻게 악용되는지" 입니다
 
-다시 `AndroidManifest.xml`로 돌아가 `exported="true"` 이거나 `exported`가 설정되지 않은 컴포넌트 리스트를 확인한다
+다시 `AndroidManifest.xml`로 돌아가 `exported="true"` 이거나 `exported`가 설정되지 않은 컴포넌트 리스트를 확인합니다
 
 ```xml
 <activity android:name="com.insecureshop.ChooserActivity" ... />
@@ -469,7 +469,7 @@ protected void onCreate(Bundle savedInstanceState) {
 }
 ```
 
-`onCreate()` 를 살펴보면 `setResult()`와 `getIntent()`를 확인할 수 있다
+`onCreate()` 를 살펴보면 `setResult()`와 `getIntent()`를 확인할 수 있습니다
 
 ![[https://developer.android.com/reference/android/app/Activity#setResult(int, android.content.Intent)](https://developer.android.com/reference/android/app/Activity#setResult(int,%20android.content.Intent))](11%20Insecure%20use%20of%20FilePaths%20in%20FileProvider(FileP/image%203.png)
 
@@ -487,9 +487,9 @@ protected void onCreate(Bundle savedInstanceState) {
 
 [https://developer.android.com/reference/android/app/Activity#getIntent()](https://developer.android.com/reference/android/app/Activity#getIntent())
 
-`getIntent()` 는 액티비티를 시작한 인텐트를 반환한다
+`getIntent()` 는 액티비티를 시작한 인텐트를 반환합니다
 
-이 것들을 종합해보면 `setResult(-1, getIntent());` 는 공격자가 `ResultActivity`를 실행할 때 보낸 인텐트 구조를 그대로 수신하고, `setResult(-1)` 로 호출한 측에서는 의심 없이 신뢰를 하게 된다
+이 것들을 종합해보면 `setResult(-1, getIntent());` 는 공격자가 `ResultActivity`를 실행할 때 보낸 인텐트 구조를 그대로 수신하고, `setResult(-1)` 로 호출한 측에서는 의심 없이 신뢰를 하게 됩니다
 
 ### Exploit
 
@@ -570,11 +570,11 @@ public class MainActivity extends AppCompatActivity {
 }
 ```
 
-`ResultActivity`로 `content://com.insecureshop.file_provider/...` 형태의 URI와 `FLAG_GRANT_READ_URI_PERMISSION`이 담긴 인텐트를 전달한다
+`ResultActivity`로 `content://com.insecureshop.file_provider/...` 형태의 URI와 `FLAG_GRANT_READ_URI_PERMISSION`이 담긴 인텐트를 전달합니다
 
-`ResultActivity`는 별도의 검증 없이 `setResult(-1, getIntent())`를 수행하므로, 공격자 앱은 유효한 접근 권한이 포함된 응답을 즉시 돌려받는다
+`ResultActivity`는 별도의 검증 없이 `setResult(-1, getIntent())`를 수행하므로, 공격자 앱은 유효한 접근 권한이 포함된 응답을 즉시 돌려받습니다
 
-`onActivityResult`에서 `contentResolver.openInputStream(leakedUri)`를 통해 다른 앱의 프라이빗한 `SharedPreferences`(`Prefs.xml`) 파일 내용을 완벽하게 읽어와 로그(`EXPLOIT_SUCCESS`)를 찍게 된다
+`onActivityResult`에서 `contentResolver.openInputStream(leakedUri)`를 통해 다른 앱의 프라이빗한 `SharedPreferences`(`Prefs.xml`) 파일 내용을 완벽하게 읽어와 로그(`EXPLOIT_SUCCESS`)를 찍게 됩니다
 
 `adb logcat -s EXPLOIT_SUCCESS`
 
@@ -584,19 +584,18 @@ public class MainActivity extends AppCompatActivity {
 
 **실제로 가능한 것**
 
-- `ResultActivity`의 검증 없는 인텐트 반환(`setResult(-1, getIntent())`) 과 최상위 루트 디렉터리(`/`)로 설정된 `FileProvider` 설정을 체이닝하여, 외부 악성 앱이 `InsecureShop` 앱의 샌드박스 경계를 우회하고 내부 프라이빗 파일(`SharedPreferences`)을 탈취할 수 있음
+- `ResultActivity`의 검증 없는 인텐트 반환(`setResult(-1, getIntent())`) 과 최상위 루트 디렉터리(`/`)로 설정된 `FileProvider` 설정을 체이닝하여, 외부 악성 앱이 `InsecureShop` 앱의 샌드박스 경계를 우회하고 내부 프라이빗 파일(`SharedPreferences`)을 탈취할 수 있습니다
 
 **추가로 가능할 수 있는 것**
 
-- 공격 대상을 기기 내에 저장된 앱 전용 SQLite 데이터베이스나 로컬 캐시 파일 등으로 확장할 경우 추가적인 민감 비즈니스 로직 데이터 및 개인정보가 광범위하게 유출될 수 있다
+- 공격 대상을 기기 내에 저장된 앱 전용 SQLite 데이터베이스나 로컬 캐시 파일 등으로 확장할 경우 추가적인 민감 비즈니스 로직 데이터 및 개인정보가 광범위하게 유출될 수 있습니다
 
 ## 4. 회고
 
 - 새롭게 알게 된 개념이나 기술
-    - `provider_paths.xml` 설정에서 `<root-path path="." />`와 같이 최상위 루트 디렉터리를 개방할 경우, 앱의 프라이빗한 내부 파일 및 시스템 영역까지 Content URI 형태로 노출될 수 있음
+    - `provider_paths.xml` 설정에서 `<root-path path="." />`와 같이 최상위 루트 디렉터리를 개방할 경우, 앱의 프라이빗한 내부 파일 및 시스템 영역까지 Content URI 형태로 노출될 수 있습니다
 - 풀이 과정에서 어려웠던 점
-    - file_provider 소스코드가 너무 길어서 분석에 시간을 너무 많이 썼다
+    - file_provider 소스코드가 너무 길어서 분석에 시간을 너무 많이 썼습니다
 
 **OWASP Mobile Top 10 (2024):** M8 – Security Misconfiguration (보안 구성 오류)
 
-- M8: Security Misconfiguration

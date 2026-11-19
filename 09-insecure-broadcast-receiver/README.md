@@ -10,7 +10,7 @@
 
 An exported activity registers a broadcast during onCreate method execution. An attacker can trigger this broadcast and provide arbitrary URL in 'web_url' parameter.
 
-> export된 액티비티가 onCreate 실행 중 브로드캐스트를 등록한다. 공격자는 이 브로드캐스트를 실행하고 'web_url' 매개변수에 임의의 URL을 넣을 수 있다.
+> export된 액티비티가 onCreate 실행 중 브로드캐스트를 등록합니다. 공격자는 이 브로드캐스트를 실행하고 'web_url' 매개변수에 임의의 URL을 넣을 수 있습니다.
 > 
 
 ## 2. 분석 및 풀이 과정
@@ -28,19 +28,19 @@ https://leevisual.tistory.com/210
 > 
 > 
 > 
-> BroadcastReceiver 는 안드로이드 4대 컴퍼넌트중 하나로 기기에서 발생하는 브로드캐스트 정보중 등록된 액션/메시지를 수신하는 컴포넌트 이다.
+> BroadcastReceiver 는 안드로이드 4대 컴퍼넌트중 하나로 기기에서 발생하는 브로드캐스트 정보중 등록된 액션/메시지를 수신하는 컴포넌트 입니다.
 > 
 
 https://github.com/woowacourse-study/2025-mondroid-study/discussions/15
 
 ![image.png](images/image_2.png)
 
-> 앱 외부로부터 민감한 브로드캐스트를 수신하거나 송신할 경우 보안 위험이 있음. 이 경우 권한 부여 (permission), LocalBroadcastManager, Context.sendBroadcast(Intent, permission) 등을 사용해야 한다.
+> 앱 외부로부터 민감한 브로드캐스트를 수신하거나 송신할 경우 보안 위험이 있습니다. 이 경우 권한 부여 (permission), LocalBroadcastManager, Context.sendBroadcast(Intent, permission) 등을 사용해야 합니다.
 > 
 
 ![image.png](images/image_3.png)
 
-`web_url`이 파라미터인 경우를 찾음
+`web_url`이 파라미터인 경우를 찾습니다
 
 `CustomReceiver`로 이동
 
@@ -81,15 +81,15 @@ public final class CustomReceiver extends BroadcastReceiver { // BroadcastReceiv
 
 ![image.png](images/image_4.png)
 
-CustomReceiver 객체 만드는 곳을 찾음
+CustomReceiver 객체 만드는 곳을 찾습니다
 
-customReceiver 객체에 IntentFilter를 부여 `com.insecureshop.CUSTOM_INTENT` 인 브로드캐스트가 오면 발동하는거임 근데 그게 onReceive인거임 `CustomReceiver`클래스 에서 정의해놨음
+customReceiver 객체에 IntentFilter를 부여 `com.insecureshop.CUSTOM_INTENT` 인 브로드캐스트가 오면 발동하는거임 근데 그게 onReceive인거임 `CustomReceiver`클래스 에서 정의해놨습니다
 
 그럼 “com.insecureshop.CUSTOM_INTENT”를 전역검색하면 될 듯?
 
 ![image.png](images/image_5.png)
 
-없음
+없습니다
 
 `sendBroadcast`를 검색
 
@@ -169,15 +169,15 @@ onSendData()가 들어있는 곳은 `AboutUsActivity`임
 
 ![image.png](images/image_8.png)
 
-putExtra로 url에 stringExtra를 쑤셔넣음
+putExtra로 url에 stringExtra를 넣습니다
 
-StringExtra는 앞에 나왔던 web_url의 값임
+StringExtra는 앞에 나왔던 web_url의 값입니다
 
 `Intent intent2 = new Intent(context, (Class<?>) WebView2Activity.class);`
 
 `new Intent(arg1, arg2)`는 arg1이 arg2를 열 때 사용할 Intent를 만드는 거
 
-→ intent2라는 인텐트 생성 근데 context가 WebView2Activity.class를 열 때 사용할 인텐트를 만드는거임
+→ intent2라는 인텐트 생성 근데 context가 WebView2Activity.class를 열 때 사용할 인텐트를 만드는 것입니다
 
 ```java
 @Override // android.view.View.OnClickListener
@@ -203,7 +203,7 @@ if (!(queryParameter == null || StringsKt.isBlank(queryParameter))) {
 }
 ```
 
-url 파라미터를 받아서 getQuery하는 거 같음
+url 파라미터를 받아서 getQuery하는 거 같습니다
 
 ![image.png](images/image_9.png)
 
@@ -239,13 +239,15 @@ am broadcast -a com.insecureshop.CUSTOM_INTENT --es web_url https://google.com
 
 **실제로 가능한 것**
 
-- 웹뷰로 구글을 불러올 수 있었음
+- 웹뷰로 구글을 불러올 수 있었습니다
 
 ## 4. 회고
 
-- 새롭게 알게 된 개념이나 기술 → 브로드캐스트를 받아서 전달하는데 왜 그렇게 설계하는지 모르겠음 어떤 기능이길래 그렇게 설계를 한건지? 억지로 취약하게 만든게 아닌가? 라는 생각이 들었음
-- 풀이 과정에서 어려웠던 점 → 함수가 너무 많음 커스텀 메서드에서 또 뭘 호출하는데 그것도 커스텀이야 → 끝이없음 심지어 내가 분석하고 있는게 헛걸음. 쓸데없는 삽질이었을수도있다는거임
-- 추가로 공부하고 싶은 내용 → 개념 공부가 많이 부족함을 느낌
+- 새롭게 알게 된 개념이나 기술
+    - 브로드캐스트를 받아 다시 전달하는 컴포넌트 구조와, 그것이 취약점으로 이어지는 방식을 확인했습니다. 다만 해당 기능을 이렇게 설계한 의도까지는 명확히 이해하지 못했습니다.
+- 풀이 과정에서 어려웠던 점
+    - 커스텀 메서드가 꼬리를 물고 호출되어 분석 범위가 계속 늘어났고, 어디까지 추적해야 하는지 판단하기 어려웠습니다.
+
 **OWASP Mobile Top 10 (2024):** M8 – Security Misconfiguration (보안 구성 오류)
 
 **참고 자료** (필요시 추가)

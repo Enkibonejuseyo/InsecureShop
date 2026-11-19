@@ -10,16 +10,16 @@
 
 The insecure implementation used in ResultActivity can be used to access arbitrary content providers.
 
-> ResultActivity의 안전하지 않은 구현을 이용하면 임의의 Content Provider에 접근할 수 있다.
+> ResultActivity의 안전하지 않은 구현을 이용하면 임의의 Content Provider에 접근할 수 있습니다.
 > 
 
 ## 2. 분석 및 풀이 과정
 
-11과 굉장히 유사함
+11과 굉장히 유사합니다
 
 ![image.png](images/image.png)
 
-`exported="true"`가 설정돼 있음
+`exported="true"`가 설정돼 있습니다
 
 ResultActivity에서 `setResult(-1, getIntent());` 라는 부분이 있는데, 여기에 제삼자 앱에 `grantUriPermission`를 부여할 수 있게 인텐트를 쏘면 안드로이드가 처리해주게 될 것
 
@@ -206,7 +206,7 @@ ResultActivity에서 `setResult(-1, getIntent());` 라는 부분이 있는데, �
 
 **실제로 가능한 것**
 
-- ResultAcitivity가 인텐트를 처리하는데, 검증이 없어 내부 요청이 가능함
+- ResultAcitivity가 인텐트를 처리하는데, 검증이 없어 내부 요청이 가능합니다
 
 **추가로 가능할 수 있는 것**
 
