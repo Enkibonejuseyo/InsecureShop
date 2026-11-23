@@ -506,7 +506,7 @@ public class MainActivity extends Activity {
 
 **실제로 가능한 것**
 
-- InsecureShop의 로컬 저장소 파일(Prefs.xml)이 외부 서버로 유출됨
+- InsecureShop의 로컬 저장소 파일(Prefs.xml)이 외부 서버로 유출됩니다
 - Prefs.xml에는 로그인 자격증명 등 민감 정보가 포함될 수 있습니다
 
 **추가로 가능할 수 있는 것**

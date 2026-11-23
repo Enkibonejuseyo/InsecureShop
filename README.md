@@ -21,12 +21,13 @@
 | 14 | [Insecure SetResult in Exported Activity](14-insecure-setresult/) | M8 Security Misconfiguration |
 | 15 | [Insecure Content Provider](15-insecure-content-provider/) | M8 Security Misconfiguration |
 | 16 | [Lack of SSL Certificate Validation](16-lack-of-ssl-cert-validation/) | M5 Insecure Communication |
+| 17 | [Insecure WebView Properties](17-insecure-webview-properties/) | M8 Security Misconfiguration |
 | 18 | [Insecure Data Storage](18-insecure-data-storage/) | M9 Insecure Data Storage |
 | 19 | [Insecure Logging](19-insecure-logging/) | M8 Security Misconfiguration |
 
 ## 진행 중 (추후 추가 예정)
 
-10 AWS Cognito Misconfiguration · 17 Insecure WebView Properties
+10 AWS Cognito Misconfiguration
 
 ## 구성
 

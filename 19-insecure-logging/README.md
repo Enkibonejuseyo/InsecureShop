@@ -61,9 +61,9 @@ log.w → 쿼리 실패 로그, GPS 타임스탬프 등 로깅합니다. 좀 중
 
 ### `d`
 
-![log.d → 디버깅할 때 필요한 정보들이 로깅됨](images/image_5.png)
+![log.d → 디버깅할 때 필요한 정보들이 로깅됩니다](images/image_5.png)
 
-log.d → 디버깅할 때 필요한 정보들이 로깅됨
+log.d → 디버깅할 때 필요한 정보들이 로깅됩니다
 
 Log.d 가장 하단에 보면 userName, password, object_value를 로깅하는 것을 볼 수 있습니다
 

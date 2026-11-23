@@ -121,7 +121,7 @@ if (queryParameter == null) {
 
 - intent2는 activity에 전달된 intent.
 - data2는 그 intent에 담긴 uri 전체를 말합니다
-- getQueryParameter("url")는 url이라는 이름의 파라미터값 가져옴
+- getQueryParameter("url")는 url이라는 이름의 파라미터값 가져옵니다
 - intrinsics.ThroxNpe() 은 예외 발생시킴 (NullPointerException)
 
 `insecureshop://com.insecureshop/webview?url=https://example.com` 
@@ -157,9 +157,9 @@ data = uri.getQueryParameter("url");
 
 이거는 이제 Path가 /web 일 때 실행되는 else구문입니다
 
-intent 가져오고 intent null인지 검사하고 intent에서 uri 전체를 가져옴.
+intent 가져오고 intent null인지 검사하고 intent에서 uri 전체를 가져옵니다.
 이 주소가 data4에 들어가고 아까랑 같이
-data4에 uri 있음? 
+data4에 uri 있습니다? 
 O → data에 url 파라미터 값 저장 
 X → data에 null 저장
 
@@ -181,7 +181,7 @@ data가 null이면 종료인데 return이랑 달라서 아래 코드까지 수�
 
 **최종적인 코드 읽는 순서**
 
-Intent에서 URI 전체를 가져옴
+Intent에서 URI 전체를 가져옵니다
 
 URI가 null이 아니면 계속 진행
 
@@ -212,7 +212,7 @@ if (queryParameter.endsWith("insecureshopapp.com")) {
 }
 ```
 
-이런 코드가 있었는데 이를 통해 원래 의도는 url을 insecureshopapp.com으로 제한하려는 의도로 생각됨.
+이런 코드가 있었는데 이를 통해 원래 의도는 url을 insecureshopapp.com으로 제한하려는 의도로 생각됩니다.
 
 그런데 /web에서는 
 
@@ -237,7 +237,7 @@ else {
 
 ![image.png](images/image_6.png)
 
-`WebViewaActivity`의 `intent-filter`를 보면 android.intent.action.VIEW와 스킴 호스트를 알 수 있음 해당 정보를 통해 adb 명령어를 사용
+`WebViewaActivity`의 `intent-filter`를 보면 android.intent.action.VIEW와 스킴 호스트를 알 수 있습니다 해당 정보를 통해 adb 명령어를 사용
 
 adb를 통해 실행
 

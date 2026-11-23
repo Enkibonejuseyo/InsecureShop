@@ -194,7 +194,7 @@ new File(((Uri) parcelableExtra).toString())
 uri, "Uri.fromFile(File(uri.toString()))"
 );`**
     
-    [아까랑](7%20Theft%20of%20Arbitrary%20(%EC%9E%84%EC%9D%98%EC%9D%98%20%EB%8C%80%EC%83%81%20%ED%83%88%EC%B7%A8)%203fc9a67ec5fd80ff928eea7b9737f107.md) 똑같음 `uri != null` 검사 코드
+    [아까랑](7%20Theft%20of%20Arbitrary%20(%EC%9E%84%EC%9D%98%EC%9D%98%20%EB%8C%80%EC%83%81%20%ED%83%88%EC%B7%A8)%203fc9a67ec5fd80ff928eea7b9737f107.md) 똑같습니다 `uri != null` 검사 코드
     
 
 - **`makeTempCopy(uri, getFilename(uri));`**
@@ -285,7 +285,7 @@ String path = sb.toString();
         ```
         
 
-이후 `Environment.getExternalStorageDirectory()`를 호출하여 Android의 외부 저장소 루트 디렉토리를 가져옴
+이후 `Environment.getExternalStorageDirectory()`를 호출하여 Android의 외부 저장소 루트 디렉토리를 가져옵니다
 
 - 외부 저장소 루트 디렉토리?
     
@@ -311,7 +311,7 @@ String path = sb.toString();
 2. `File.separator` → 경로 구분자 `/`
 3. `"insecureshop"` → 디렉터리 이름
 
-`/storage/emulated/0**/insecureshop**` 이렇게 최종적으로 경로가 만들어짐
+`/storage/emulated/0**/insecureshop**` 이렇게 최종적으로 경로가 만들어집니다
 
 마지막으로 `sb.toString()`을 호출해 완성 경로를 문자열로 변환 후 `path` 변수에 저장
 
@@ -345,7 +345,7 @@ Uri uriFromFile = Uri.fromFile(fileTemp);
 
 쉽게 말해 경로랑 파일이름 조합해서 File 객체 생성합니다.
 
-예를 들어 파일 이름이 `test.txt` 라면 이렇게 만들어짐  경로/파일이름
+예를 들어 파일 이름이 `test.txt` 라면 이렇게 만들어집니다  경로/파일이름
 `/storage/emulated/0/insecureshop/test.txt`
 
 - **`fileTemp.createNewFile();`**
@@ -369,7 +369,7 @@ byte[] bArr = new byte[8192];
 
 - InputStream : 원본 파일에서 데이터를 읽기 = 파일 읽기
 예) fileUri가 사진 파일 가리키고 있으면, 해당 사진의 데이터 읽을 준비
-- OutputStream : 가져온 데이터를 새 파일에 넣음 = 파일 쓰기
+- OutputStream : 가져온 데이터를 새 파일에 넣습니다 = 파일 쓰기
 원본에서 가져온 데이터를 새 파일에 저장할 준비
 - **`GetContentResolver()`** : 안드로이드에서 URI 이용해 컨텐츠 접근할 수 있게
 - **`byte[] bArr = new byte[8192];`**
@@ -401,9 +401,9 @@ InputStream이 null이면 → len에 null 저장
 
 - **`if (len == null || len.intValue() != -1) {`**
     
-    `-1?` : read()가 파일 끝에 도달하면 -1을 반환함 → 파일 끝에 도달하지 않았다가 조건입니다
+    `-1?` : read()가 파일 끝에 도달하면 -1을 반환합니다 → 파일 끝에 도달하지 않았다가 조건입니다
     
-    **len이 null이거나 파일 끝에 도달하지 않았다 ⇒ if 문 실행**
+    **len이 null이거나 파일 끝에 도달하지 않았습니다 ⇒ if 문 실행**
     
 
 - **`int it = len.intValue();
@@ -429,7 +429,7 @@ outputStreamOpenOutputStream.write(bArr, 0, it);
 }
 ```
 
-위 try 블록에서 예외가 발생하면 catch 블록 실행됨
+위 try 블록에서 예외가 발생하면 catch 블록 실행됩니다
 
 예외 객체는 `e` 변수로 받고 null 반환하여 메서드 종료
 
@@ -538,7 +538,7 @@ if (cursor != null && cursor.getCount() != 0) {
 
 조회 결과 객체가 존재하고(&&) 조회된 데이터가 한 개 이상 존재하는지 확인
 
-- `getColumnIndexOrThrow()` : 지정 컬럼 위치의 인덱스 가져옴
+- `getColumnIndexOrThrow()` : 지정 컬럼 위치의 인덱스 가져옵니다
     
     여기선 `_display_name` 위치 가져와서 columnIndex 변수 저장.
     컬럼 존재 안하면 예외 발생
@@ -549,7 +549,7 @@ if (cursor != null && cursor.getCount() != 0) {
     
 - `return cursor.getString(columnIndex);`
     
-    현재 행에서 지정한 컬럼 값 → 문자열로 가져옴
+    현재 행에서 지정한 컬럼 값 → 문자열로 가져옵니다
     
 
 파일 이름 추출 못했으면?
@@ -788,7 +788,7 @@ ls -l /sdcard/insecureshop/
 
 **추가로 가능할 수 있는 것**
 
-- 내부에 민감한 값이 존재한다 → 정보 유출
+- 내부에 민감한 값이 존재합니다 → 정보 유출
 - 파일 탈취가 가능할 것 같습니다
 
 ## 4. 회고

@@ -73,7 +73,7 @@ adb shell settings get global http_proxy
 
 **실제로 가능한 것 (검증한 사실)**
 
-- Burp CA를 설치하지 않은 상태에서도 신뢰할 수 없는 인증서가 수용되어, WebView가 로드하는 HTTPS 트래픽이 프록시에 평문으로 노출됐다 → 전송 구간 기밀성 상실(도청). (정적으로 onReceivedSslError가 proceed()만 호출함을 확인 + 동적으로 Burp HTTP history에 평문 캡처.)
+- Burp CA를 설치하지 않은 상태에서도 신뢰할 수 없는 인증서가 수용되어, WebView가 로드하는 HTTPS 트래픽이 프록시에 평문으로 노출됐습니다 → 전송 구간 기밀성 상실(도청). (정적으로 onReceivedSslError가 proceed()만 호출함을 확인 + 동적으로 Burp HTTP history에 평문 캡처.)
 
 **추가로 가능할 수 있는 것 (추측 시나리오)**
 
@@ -89,7 +89,7 @@ adb shell settings get global http_proxy
 - 새롭게 알게 된 개념이나 기술
     - onReceivedSslError의 기본 동작은 cancel()(차단)이고, 오버라이드해서 proceed()를 부르는 순간 인증서 검증이 무력화됩니다.
     - Burp CA를 설치하지 않는 것이 취약점을 격리해 증명하는 조건입니다. CA를 신뢰로 깔면 정상 앱도 전부 가로채여 취약 여부를 구분할 수 없습니다.
-    - 에뮬레이터는 별도 VM이라 호스트의 루프백에 못 닿는다 → 디바이스 프록시는 호스트 LAN IP, Burp 리스너는 All interfaces, 이 둘이 한 세트입니다.
+    - 에뮬레이터는 별도 VM이라 호스트의 루프백에 못 닿습니다 → 디바이스 프록시는 호스트 LAN IP, Burp 리스너는 All interfaces, 이 둘이 한 세트입니다.
     - 암묵적 인텐트는 data URI가 붙어야 WebViewActivity에 매칭됩니다. URI가 안 붙으면 같은 VIEW 액션의 ChooserActivity로 해석됩니다.
 - 풀이 과정에서 어려웠던 점
     - 명령어를 여러 줄(`\`)로 나눠 붙여넣었더니 첫 줄만 실행돼 ChooserActivity가 열렸습니다. 한 줄로 작성해 해결.

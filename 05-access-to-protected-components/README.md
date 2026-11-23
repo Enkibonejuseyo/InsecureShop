@@ -43,7 +43,7 @@ if (extraIntent != null) {
 
 해당 구조는 다음과 같습니다
 
-- `getIntent()`로 `WebView2Activity`를 실행한 바깥쪽 Intent를 가져옴
+- `getIntent()`로 `WebView2Activity`를 실행한 바깥쪽 Intent를 가져옵니다
 - 바깥쪽 Intent의 Extra에서 `"extra_intent"`라는 이름의 값을 꺼냄 ⇒ `getParcelableExtra()`
 - 꺼낸 값을 `Intent` 타입으로 변환 ⇒ (`Intent`)
 - 변환한 안쪽 Intent를 `extraIntent` 변수에 저장 ⇒ `Intent extraIntent`
@@ -66,7 +66,7 @@ if (extraIntent != null) {
 
 또한 해당 APK의 `targetSdkVersion`은 29.
 
-이 APK는 Android 12의 `android:exported` 필수 명시 정책이 적용되기 전에 만들어짐. 따라서 Intent Filter가 있는 `WebView2Activity`는 외부 앱에서 접근 가능합니다
+이 APK는 Android 12의 `android:exported` 필수 명시 정책이 적용되기 전에 만들어집니다. 따라서 Intent Filter가 있는 `WebView2Activity`는 외부 앱에서 접근 가능합니다
 ([https://app.notion.com/p/shable/7-Theft-of-Arbitrary-3fc9a67ec5fd80ff928eea7b9737f107?source=copy_link#3fd9a67ec5fd8098a534fb4e90a509a0](7%20Theft%20of%20Arbitrary%20(%EC%9E%84%EC%9D%98%EC%9D%98%20%EB%8C%80%EC%83%81%20%ED%83%88%EC%B7%A8)%203fc9a67ec5fd80ff928eea7b9737f107.md))
 
 그래서 외부 앱은 `WebView2Activity`를 실행하면서 임의의 Extra를 함께 전달할 수 있습니다
@@ -75,7 +75,7 @@ if (extraIntent != null) {
 
 ### PrivateActivity
 
-`android:exported="false"` 인 Activity를 찾아보면 `PrivateActivity`가 발견됨
+`android:exported="false"` 인 Activity를 찾아보면 `PrivateActivity`가 발견됩니다
 
 ```xml
 <activity
@@ -104,7 +104,7 @@ Prefs.INSTANCE.getInstance(this).setData(data);
 
 현재 액티비티를 실행한 intent의 Extra에서 추가로 **url**이라는 문자열을 가져와 data 변수에 저장
 
-만약 data가 null → `https://www.insecureshopapp.com` 을 열고, data에 값이 있으면 해당 url을 웹뷰로 로드함 
+만약 data가 null → `https://www.insecureshopapp.com` 을 열고, data에 값이 있으면 해당 url을 웹뷰로 로드합니다 
 
 따라서 `PrivateActivity`는 `Intent`의 **url** 값을 받아 Webview로 엶. 
 아래와 같이 중첩 Intent에 다음 값을 넣으면 성공할 가능성이 있습니다
@@ -270,7 +270,7 @@ class MainActivity : AppCompatActivity() {
     
 2. **버튼 클릭**
     
-    사용자가 `PrivateActivity 실행` 버튼을 누르면 다음 코드가 실행됨
+    사용자가 `PrivateActivity 실행` 버튼을 누르면 다음 코드가 실행됩니다
     
     ![image.png](images/image_3.png)
     
@@ -328,7 +328,7 @@ class MainActivity : AppCompatActivity() {
     Intent extraIntent = (Intent) getIntent().getParcelableExtra("extra_intent");
     ```
     
-    1. `getIntent()`로 Exploit 앱이 보낸 바깥쪽 Intent(4번)를 가져옴
+    1. `getIntent()`로 Exploit 앱이 보낸 바깥쪽 Intent(4번)를 가져옵니다
     2. `"extra_intent"` 값을 꺼냄
     3. 값을 Intent 타입으로 변환
     4. `extraIntent` 변수에 저장
@@ -350,13 +350,13 @@ class MainActivity : AppCompatActivity() {
     
     WebView2Activity → startActivity(`extraIntent`) → PrivateActivity
     
-    이때 `startActivity()`를 호출하는 코드는 InsecureShop 내부에서 실행됨. 
+    이때 `startActivity()`를 호출하는 코드는 InsecureShop 내부에서 실행됩니다. 
     
-    따라서 Android는 이를 InsecureShop이 자신의 `PrivateActivity`를 실행하는 내부 호출로 처리하고 그 결과 `PrivateActivity`가 `exported=false`여도 실행됨
+    따라서 Android는 이를 InsecureShop이 자신의 `PrivateActivity`를 실행하는 내부 호출로 처리하고 그 결과 `PrivateActivity`가 `exported=false`여도 실행됩니다
     
 8. 네이버 URL 표시
     
-    실행된 `PrivateActivity`는 다음 코드로 `"url"` 값을 가져옴
+    실행된 `PrivateActivity`는 다음 코드로 `"url"` 값을 가져옵니다
     
     ```java
     String data = getIntent().getStringExtra("url");

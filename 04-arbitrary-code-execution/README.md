@@ -159,10 +159,10 @@ Toast.makeText(getApplicationContext(), "Invalid username and password", 1).show
     
     따라서 조건을 통과한 외부 패키지의 코드를 로드할 수 있도록 포함하고(0x01), 관련 보안 제한을 무시하도록 요청(0x02하여 그 패키지에 접근할 수 있는 Context를 생성합니다
     
-    그리고 그 결과를 `packageContext`에 저장. 이때 코드 자체가 저장이 되는 것은 아니고 접근이 가능함 
+    그리고 그 결과를 `packageContext`에 저장. 이때 코드 자체가 저장이 되는 것은 아니고 접근이 가능합니다 
     
 - **`Object value = packageContext.getClassLoader().loadClass("com.insecureshopapp.MainInterface").getMethod("getInstance", Context.class).invoke(null, this);`**
-    1. 위에서의 `packageContext`가 `ClassLoader`(외부 APK 클래스를 불러올 수 있습니다)를 가져옴
+    1. 위에서의 `packageContext`가 `ClassLoader`(외부 APK 클래스를 불러올 수 있습니다)를 가져옵니다
     2. 그 외부 apk에서 `com.insecureshopapp.MainInterface`라는 클래스를 찾아서 로드합니다
         
         이때는 현재 패키지가 `com.insecureshop.POC` 이렇게 되어도 전체 이름은 여전히 `com.insecureshopapp.MainInterface`임
@@ -194,7 +194,7 @@ Toast.makeText(getApplicationContext(), "Invalid username and password", 1).show
     
 - **`catch (Exception e) { throw new RuntimeException(e);`**
     
-    try 구문 진행하면서 발생한 기존 예외 `e`들을 다시 새로운 RuntimeException에 집어 넣음 
+    try 구문 진행하면서 발생한 기존 예외 `e`들을 다시 새로운 RuntimeException에 집어 넣습니다 
     
 
 - **`Toast.makeText(getApplicationContext(), "Invalid username and password", 1).show();`**
@@ -276,7 +276,7 @@ id 명령어가 실행된 것을 확인할 수 있습니다
 
 **실제로 가능한 것**
 
-- ACE, 공격 앱의 `id` 명령이 InsecureShop 프로세스에서 실행됨
+- ACE, 공격 앱의 `id` 명령이 InsecureShop 프로세스에서 실행됩니다
 - 설치된 외부 앱이 InsecureShop 권한으로 임의 코드를 실행할 수 있음을 확인합니다
 
 **추가로 가능할 수 있는 것**

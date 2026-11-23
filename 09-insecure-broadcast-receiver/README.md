@@ -77,13 +77,13 @@ public final class CustomReceiver extends BroadcastReceiver { // BroadcastReceiv
 `onReceive`라는 메서드가 있고
 `intent.getExtras())`가 null이거나 그냥 인텐트가 null이면 null반환, 아니면 `extras.getString(”web_url”)`을 함
 
-**** BroadcastReceiver를 상속받음 ** ← 나중에 안 사실**
+**** BroadcastReceiver를 상속받습니다 ** ← 나중에 안 사실**
 
 ![image.png](images/image_4.png)
 
 CustomReceiver 객체 만드는 곳을 찾습니다
 
-customReceiver 객체에 IntentFilter를 부여 `com.insecureshop.CUSTOM_INTENT` 인 브로드캐스트가 오면 발동하는거임 근데 그게 onReceive인거임 `CustomReceiver`클래스 에서 정의해놨습니다
+customReceiver 객체에 IntentFilter를 부여 `com.insecureshop.CUSTOM_INTENT` 인 브로드캐스트가 오면 발동하는 것입니다 근데 그게 onReceive인 것입니다 `CustomReceiver`클래스 에서 정의해놨습니다
 
 그럼 “com.insecureshop.CUSTOM_INTENT”를 전역검색하면 될 듯?
 
@@ -142,7 +142,7 @@ public final void onClick(View it) {
 onSendData()가 들어있는 곳은 `AboutUsActivity`임
 이것은 `exported="true"`
 
-그럼 제삼자 앱에서 액티비티 호출해서 인텐트 보내면 되겠는데 → 안됨 왜 ? 몰라 
+그럼 제삼자 앱에서 액티비티 호출해서 인텐트 보내면 되겠는데 → 안 됩니다 왜 ? 몰라 
 
 ```java
 @Override // androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, androidx.activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity

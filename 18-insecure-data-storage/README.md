@@ -39,7 +39,7 @@ public final void setPassword(String value) {
 }
 ```
 
-따라서 로그인 정보는 다음 파일에 평문 XML로 저장됨
+따라서 로그인 정보는 다음 파일에 평문 XML로 저장됩니다
 
 ```
 /data/data/com.insecureshop/shared_prefs/Prefs.xml

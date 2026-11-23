@@ -37,7 +37,7 @@ Fragment는 일반적으로 클라이언트 측에서 처리되는 정보이므�
 
 이 정보를 토대로 정리하면 [아까 말을 곱씹어보면](3%20Weak%20Host%20Validation%20Check%20(%EC%B7%A8%EC%95%BD%ED%95%9C%20%ED%98%B8%EC%8A%A4%ED%8A%B8%20%EA%B2%80%EC%A6%9D)%203fa9a67ec5fd80eab9e3dec555d82b12.md) 현재 `/webview` 에서 검증이 `endsWith$default` 으로 인해 url 파라미터가 insecureshopapp.com으로 끝나야 data에 URL이 저장된다를 알 수 있습니다.
 
-이 말은 [https://www.naver.com#이런 식으로 아무렇게쳐도 네이버로 들어가짐](https://www.naver.com#이런식으로아무렇게쳐도네이버로) 
+이 말은 [https://www.naver.com#이런 식으로 아무렇게쳐도 네이버로 들어가집니다](https://www.naver.com#이런식으로아무렇게쳐도네이버로) 
 와 같이 Fragment를 추가하더라도 실제 접속 대상 Host는 `www.naver.com`으로 유지됩니다.
 
 이걸 insecureshop으로 적용을 하면 될 것입니다.
@@ -70,7 +70,7 @@ ADB를 통해 전달한 Deep Link 역시 Android에서 URI로 처리됩니다.
 
 그렇기 때문에 제외 되지 않고, 그러면 이게 어떻게 다시 `#`으로 되냐?
 
-아까 코드 함수에서 `getQueryParameter("url")` 이 해당 값을 꺼내면서 디코딩을 하게 되는데 이때 인코딩했던 `%23`이 다시 디코딩되어 `#`으로 반환됨.
+아까 코드 함수에서 `getQueryParameter("url")` 이 해당 값을 꺼내면서 디코딩을 하게 되는데 이때 인코딩했던 `%23`이 다시 디코딩되어 `#`으로 반환됩니다.
 
 ![이해를 돕기 위한 자료(GPT)](images/image_4.png)
 
