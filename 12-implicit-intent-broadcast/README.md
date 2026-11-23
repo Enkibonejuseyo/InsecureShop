@@ -16,7 +16,7 @@
 
 제목에서 힌트가 되는 단어 : 브로드캐스트 / 전송 / 암묵적 인텐트
 
-암묵적 인텐트 : 컴포넌트를 지정하지 않고 액션이나 데이터만 선언해서 시스템이 적절한 앱 컴포넌트를 찾아 실행하게 하는 방식
+암묵적 인텐트 : 컴포넌트를 지정하지 않고 액션이나 데이터만 선언해서 시스템이 적절한 앱 컴포넌트를 찾아 실행하게 하는 방식입니다.
 
 broadcast만 전역검색하면 결과가 너무 많아서 정규식을 사용해서 전송/브로드캐스트 두 단어 모두 포함하는 결과를 검색합니다.
 
@@ -32,7 +32,7 @@ broadcast로 intent를 전송하는 부분을 전수확인 했더니 AboutUsActi
     android:exported="true"/>
 ```
 
-AboutUsActivity를 보면 로그인 여부를 확인 후 로그인이 되어있지 않다면 크래시를 발생합니다.
+AboutUsActivity를 보면 로그인 여부를 확인한 후 로그인이 되어 있지 않다면 크래시를 발생시킵니다.
 로그인이 되어있다면 아래 코드를 실행합니다. username과 password를 Extra에 담아서 액션명이 “com.insecureshop.action.BROADCAST”인 모든 컴포넌트에게 전달합니다.
 
 ```java
@@ -59,7 +59,7 @@ public final void onSendData(View view) {
 
 ```
 
-해당 기능을 이용하려면 onSendData함수가 실행되어야 합니다. 검색해보면 해당 함수를 버튼을 통해 실행하는 .xml파일 2개가 나옵니다. 이름이 activity_about_us.xml인 파일이 분석중인 AboutUsActivity와 매칭된다고 생각해 들어가보니 버튼 id가 send_data_to_broadcast로 잘 맞아 떨어집니다.
+해당 기능을 이용하려면 onSendData함수가 실행되어야 합니다. 검색해보면 해당 함수를 버튼을 통해 실행하는 .xml파일 2개가 나옵니다. 이름이 activity_about_us.xml인 파일이 분석중인 AboutUsActivity와 매칭된다고 생각해 들어가보니 버튼 id가 send_data_to_broadcast로 일치합니다.
 
 ![image.png](images/image_1.png)
 
@@ -96,11 +96,11 @@ public final void onSendData(View view) {
 </androidx.constraintlayout.widget.ConstraintLayout>
 ```
 
-해당 버튼이 어디서 사용되나 검색해봤더니 AboutUsActivity 액티비티가 생성될 때 같이 나타납니다.
+해당 버튼이 어디에서 사용되는지 검색해봤더니 AboutUsActivity가 생성될 때 함께 나타납니다.
 
 ![image.png](images/image_2.png)
 
-메인 액티비티가 생성되면 대기중.. 이라는 안내문구를 TextView 형식의 logView에 띄웁니다. 그리고 IntentFilter형식의 filter객체를 만들어 어떤 액션을 받을지 지정합니다.  ContextCompat.registerReceiver()함수를 사용해서 조건에 만족하는 브로드캐스트를 받으려하는 객체가 있다고 시스템에게 알려줍니다. 함수의 파라미터로는[컨텍스트 ,브로드캐스트가 도착하면 호출할 리시버 객체, 어떤 브로드캐스트를 받을지 거르는 필터, 다른앱이 보내는 브로드캐스트도 받을지] 를 사용합니다.
+메인 액티비티가 생성되면 '대기 중...'이라는 안내 문구를 TextView 형식의 logView에 띄웁니다. 그리고 IntentFilter형식의 filter객체를 만들어 어떤 액션을 받을지 지정합니다.  ContextCompat.registerReceiver()함수를 사용해서 조건에 만족하는 브로드캐스트를 받으려하는 객체가 있다고 시스템에게 알려줍니다. 함수의 파라미터로는 [컨텍스트, 브로드캐스트가 도착하면 호출할 리시버 객체, 어떤 브로드캐스트를 받을지 거르는 필터, 다른 앱이 보내는 브로드캐스트도 받을지]를 사용합니다.
 
 필터에 맞는 브로드캐스트가 도착하면 시스템이 receiver의 onReceive()를 호출합니다. 그러면 리시버는 넘겨받은 intent에서 Extra(username,password)를 logView에 추가합니다.
 

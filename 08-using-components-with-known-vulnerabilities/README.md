@@ -14,34 +14,34 @@
 
 ## 2. 분석 및 풀이 과정
 
-취약한 구성요소 or 라이브러리
+취약한 구성 요소 또는 라이브러리
 * 라이브러리 : 여러 앱에서 공통으로 사용할 수 있는 기능을 재사용 가능하게 묶어둔 도구
 
-insecureshop.apk파일을 zip으로 변환 후 열어봤을 때 lib폴더가 존재하지 않습니다. → 네이티브 라이브러리쪽은 아닌것 같습니다.
+insecureshop.apk 파일을 zip으로 변환 후 열어봤을 때 lib 폴더가 존재하지 않습니다. 따라서 네이티브 라이브러리 쪽은 아닌 것으로 보입니다.
 
-JADX의 소스코드/com 패키지 하위에 insecureshop외에 2개가 더 있습니다.(bumptech.glide / google)
+JADX의 소스코드/com 패키지 하위에 insecureshop 외에 2개가 더 있습니다. (bumptech.glide / google)
 
-google쪽 보다는 bumptech.glide쪽이 취약할 가능성 높아 보입니다.
-bumptech.glide : 안드로이드용 오픈소스 이미지 로딩 및 캐싱 라이브러리
+google 쪽보다는 bumptech.glide 쪽이 취약할 가능성이 높아 보입니다.
+bumptech.glide : 안드로이드용 오픈소스 이미지 로딩 및 캐싱 라이브러리입니다.
 
-bumptech.glide쪽에서 특별한게 보이지 않아 둘러보던 중 JADX의 소스코드폴더 하위에 upload라는 단어를 발견했습니다.( net.gotev.uploadservice )
-이 이름 AndroidManifest.xml에서 봤던 기억이 있어 확인해봤습니다. 설정부분을 보니 exported=true로 설정되어 있어 외부에서 접근이 가능해 취약점인것으로 생각하고 분석하기로 했습니다.
+bumptech.glide 쪽에서 특별한 것이 보이지 않아 둘러보던 중 JADX의 소스코드 폴더 하위에서 upload라는 단어를 발견했습니다. (net.gotev.uploadservice)
+이 이름을 AndroidManifest.xml에서 본 기억이 있어 확인해봤습니다. 설정 부분을 보니 exported=true로 설정되어 있어 외부에서 접근이 가능하므로 취약점인 것으로 생각하고 분석하기로 했습니다.
 
 ![image.png](images/image.png)
 
 <aside>
 💡
 
-onCreate : 컴포넌트가 생성될 때 1번 실행
-onStartCommand : 컴포넌트가 실행될 때 마다 실행
+onCreate : 컴포넌트가 생성될 때 1번 실행됩니다.
+onStartCommand : 컴포넌트가 실행될 때마다 실행됩니다.
 
 </aside>
 
 아래는 UploadService에 대한 분석 내용입니다.
 
-UploadService의 onCreate에는 기기가 잠들지 않게(화면이 꺼지지 않게), JVM이 사용 가능한 코어 개수를 가져와서 업로드 실행 스레드를 생성하는 코드가 있습니다. 
+UploadService의 onCreate에는 기기가 잠들지 않게(화면이 꺼지지 않게), JVM이 사용 가능한 코어 개수를 가져와서 업로드 실행 스레드를 생성하는 코드가 있습니다.
 
-onStartCommand를 보면 받아온 Extra의 액션값을 비교해 일치하지 않으면 바로 종료합니다.(우회해야합니다) getTask에서 리턴 받은 Task가 null인지, 2번 업로드중인지 검증 후 uploadThreadPool.execute함수로 업로드를 실행합니다. `ThreadPoolExecutor` 를 새 객채로 생성한 `uploadThreadPool`를 통해 execute하면 currentTask클래스의 run()함수가 실행됩니다. MultipartUploadTask에는 run함수가 존재하지 않기 때문에 부모클래스로 타고 올라가서 UploadTask클래스의 run함수가 실행됩니다. run함수에서 upload함수를 실행하는데 마찬가지로 MultipartUploadTask에는 upload함수가 존재하지 않기 때문에 부모 클래스인 HttpUploadTask의 upload함수가 실행되어 getResponse(this)를 호출하고, HurlStackConnection.getResponse()에서 delegate.onBodyReady()를 통해 MultipartUploadTask.onBodyReady()가 실행됩니다. onBodyReady() 내부의 writeFiles()에서 UploadFile.getStream()으로 파일을 읽어 bodyWriter.writeStream()으로 공격자 서버로 전송합니다.
+onStartCommand를 보면 받아온 Extra의 액션값을 비교해 일치하지 않으면 바로 종료합니다. (우회해야 합니다.) getTask에서 리턴 받은 Task가 null인지, 2번 업로드중인지 검증 후 uploadThreadPool.execute함수로 업로드를 실행합니다. `ThreadPoolExecutor` 를 새 객채로 생성한 `uploadThreadPool`를 통해 execute하면 currentTask클래스의 run()함수가 실행됩니다. MultipartUploadTask에는 run함수가 존재하지 않기 때문에 부모클래스로 타고 올라가서 UploadTask클래스의 run함수가 실행됩니다. run함수에서 upload함수를 실행하는데 마찬가지로 MultipartUploadTask에는 upload함수가 존재하지 않기 때문에 부모 클래스인 HttpUploadTask의 upload함수가 실행되어 getResponse(this)를 호출하고, HurlStackConnection.getResponse()에서 delegate.onBodyReady()를 통해 MultipartUploadTask.onBodyReady()가 실행됩니다. onBodyReady() 내부의 writeFiles()에서 UploadFile.getStream()으로 파일을 읽어 bodyWriter.writeStream()으로 공격자 서버로 전송합니다.
 
 getTask는 “taskClass”키의 값으로 문자열 타입의 Extra를 받고 바로 메모리에 로드 후 UploadTask를 상속받는 클래스인지 확인합니다. → taskClass를 키로 전달할 값(클래스)는 UploadTask를 상속받는 클래스여야 합니다.
 Extra로 받아온 해당 클래스를 UploadTask로 형변환 합니다.(상속 받은 클래스라 오류가 나지 않습니다)
@@ -124,7 +124,7 @@ UploadTask getTask(Intent intent) {
 }
 ```
 
-여기서부터는 결과적 공격 흐름에는 포함되지 않지만 데이터를 어떤식으로 전송해야 할지에 대한 분석입니다. 공격자가 UploadTask에 전달할 수 있는 데이터는 (UploadTaskParameters)형태의 “taskParmeters”키/값입니다.
+여기서부터는 결과적 공격 흐름에는 포함되지 않지만 데이터를 어떤 식으로 전송해야 할지에 대한 분석입니다. 공격자가 UploadTask에 전달할 수 있는 데이터는 (UploadTaskParameters)형태의 “taskParmeters”키/값입니다.
 
 ```java
 **[UploadTask]**
@@ -227,13 +227,13 @@ public final class UploadTaskParameters implements Parcelable {
 }
 ```
 
-다시 공격 흐름으로 돌아와서 UploadTask를 상속받는 클래스가 총 5개 있는데 “외부 도메인” 힌트로 HttpUploadTask쪽을 먼저 살펴봤습니다. 
+다시 공격 흐름으로 돌아와서 UploadTask를 상속받는 클래스가 총 5개 있는데 “외부 도메인” 힌트로 HttpUploadTask쪽을 먼저 살펴봤습니다.
 
 ![image.png](images/image_1.png)
 
 upload함수는 자식 클래스(MultipartUploadTask)의 getBodyLength()함수로 파일 크기를 계산해온 뒤, 공격자가 전달한 ParcelableExtra에 담긴 내용을 토대로 http연결 후 전송합니다.
 
-totalBodyBytes는 HurlStackConnection형태이고, 해당 클래스의 getResponse함수는 [다음](%EC%95%8C%EB%A0%A4%EC%A7%84%20%EC%B7%A8%EC%95%BD%EC%A0%90%EC%9D%B4%20%EC%9E%88%EB%8A%94%20%EA%B5%AC%EC%84%B1%20%EC%9A%94%EC%86%8C%20%EC%82%AC%EC%9A%A9(8)%204009a67ec5fd8059a2a9cf2b5bd33197.md)과 같습니다.
+totalBodyBytes는 HurlStackConnection형태이고, 해당 클래스의 getResponse 함수는 다음과 같습니다.
 
 ```java
 **[HttpUploadTask]**
@@ -304,7 +304,7 @@ public ServerResponse getResponse(HttpConnection.RequestBodyDelegate delegate) t
 }
 ```
 
-delegate.onBodyReady를 따라가면 구현이 안되어있는데  HttpUploadTask가 HttpConnection을 implements하고 있고 이걸 자식클래스인 MultipartUplaodTask에서 구현해주고 있습니다.
+delegate.onBodyReady를 따라가면 구현이 되어 있지 않은데, HttpUploadTask가 HttpConnection을 implements하고 있고 이를 자식 클래스인 MultipartUploadTask에서 구현하고 있습니다.
 
 ```java
 **[HttpConnection]**
@@ -347,7 +347,7 @@ private void writeFiles(BodyWriter bodyWriter) throws IOException {
     }
 ```
 
-HttpUploadTask클래스 또한 추상클래스이기 때문에 상속받는 클래스가 있는지 검색합니다. 
+HttpUploadTask클래스 또한 추상클래스이기 때문에 상속받는 클래스가 있는지 검색합니다.
 텍스트, 파일 등을 전달하기 때문에 MultipartUploadTask를 사용할 예정입니다.
 
 ![image.png](images/image_2.png)
@@ -423,7 +423,7 @@ SchemeHandlerFactory 클래스의 getInstance함수는 해당 클래스로 객�
 - net.gotev.uploadservice.NameValue
 </aside>
 
-저희가 전달할 데이터는 아래와 같습니다.
+전달할 데이터는 다음과 같습니다.
 
 1. Action
 2. upload에 사용되는 클래스
@@ -431,7 +431,7 @@ SchemeHandlerFactory 클래스의 getInstance함수는 해당 클래스로 객�
 4. upload할 파일 절대경로
 5. http통신을 위한 데이터
 
-탈취할 파일과 업로드 파라미터를 설정합니다. HTTP 통신 설정 후  Intent 조립 및 서비스 호출합니다.
+탈취할 파일과 업로드 파라미터를 설정합니다. HTTP 통신 설정 후 Intent를 조립하고 서비스를 호출합니다.
 
 ```java
 **[Test App - MainActivity.java]**
@@ -506,14 +506,14 @@ public class MainActivity extends Activity {
 
 **실제로 가능한 것**
 
-- InsecureShop의 로컬 저장소 파일(Prefs.xml)이 외부 서버로 유출됩니다
-- Prefs.xml에는 로그인 자격증명 등 민감 정보가 포함될 수 있습니다
+- InsecureShop의 로컬 저장소 파일(Prefs.xml)이 외부 서버로 유출됩니다.
+- Prefs.xml에는 로그인 자격증명 등 민감 정보가 포함될 수 있습니다.
 
 **추가로 가능할 수 있는 것**
 
-- shared_prefs 외에 databases/ 경로의 DB 파일도 탈취 가능
-- content:// 스킴도 지원하므로 ContentProvider를 통한 다른 앱 데이터도 접근 가능
-- 다른 exported 컴포넌트 취약점과 연계하면 피해 범위 확대 가능
+- shared_prefs 외에 databases/ 경로의 DB 파일도 탈취 가능합니다.
+- content:// 스킴도 지원하므로 ContentProvider를 통한 다른 앱 데이터에도 접근 가능합니다.
+- 다른 exported 컴포넌트 취약점과 연계하면 피해 범위가 확대될 수 있습니다.
 
 ## 4. 회고
 
@@ -521,39 +521,39 @@ public class MainActivity extends Activity {
     - Parcelable 직렬화/역직렬화 구조
     - 추상 클래스와 인터페이스의 차이
 - 풀이 과정에서 어려웠던 점
-    - file:// 스킴 미지원으로 크래시 발생
-    - Intent Action 미설정으로 서비스가 무반응이었던 문제
+    - file:// 스킴 미지원으로 크래시가 발생했습니다.
+    - Intent Action 미설정으로 서비스가 무반응이었던 문제를 겪었습니다.
 
 **OWASP Mobile Top 10 (2024):** M2 – Inadequate Supply Chain Security (불충분한 공급망 보안)
 
-> 
-> 
-> 
+>
+>
+>
 > 참고한 문서 및 Write-up 링크
-> 
+>
 > - 안드로이드 라이브러리
->     
+>
 >     [https://velog.io/@leedltkdgur/Android-안드로이드-라이브러리](https://velog.io/@leedltkdgur/Android-%EC%95%88%EB%93%9C%EB%A1%9C%EC%9D%B4%EB%93%9C-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC)
->     
+>
 > - net.gotev.uploadservice
->     
+>
 >     [https://hackerone.com/reports/258460](https://hackerone.com/reports/258460)
->     
+>
 > - Parcelable
->     
+>
 >     [https://developer.android.com/reference/android/os/Parcelable](https://developer.android.com/reference/android/os/Parcelable)
->     
+>
 >     [https://m.blog.naver.com/jiwow34/220294787267](https://m.blog.naver.com/jiwow34/220294787267)
->     
+>
 > - 각 함수의 기능
->     
+>
 >     [https://brilliantdevelop.tistory.com/54](https://brilliantdevelop.tistory.com/54)
->     
+>
 >     [https://velog.io/@poochii96/isAssignableFrom-vs-instanceof](https://velog.io/@poochii96/isAssignableFrom-vs-instanceof)
->     
+>
 >     [https://blog.naver.com/qbxlvnf11/221225631047](https://blog.naver.com/qbxlvnf11/221225631047)
->     
+>
 > - ThreadPoolExecutor의 실행 방식
->     
+>
 >     [https://velog.io/@mxnzx/Java-ThreadPoolExecutor](https://velog.io/@mxnzx/Java-ThreadPoolExecutor)
 >

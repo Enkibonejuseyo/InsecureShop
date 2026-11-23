@@ -9,14 +9,14 @@
 ## 1. Description (문제 개요)
 
 > The app stores user credentials locally without encrypting them.
+
 앱이 사용자 인증 정보를 암호화하지 않고 기기 내부에 저장합니다.
-> 
 
 ## 2. 분석 및 풀이 과정
 
-먼저 해당 로그인 정보를 얻는 과정은 [1번 풀이](1%20Hardcoded%20Credentials%20(%ED%95%98%EB%93%9C%EC%BD%94%EB%94%A9%EB%90%9C%20%EC%9D%B8%EC%A6%9D%EC%A0%95%EB%B3%B4)%203f59a67ec5fd80d78160c80c46f2584a.md)를 참고
+먼저 해당 로그인 정보를 얻는 과정은 1번 취약점 풀이를 참고합니다.
 
-`LoginActivity`를 확인한 결과, 로그인이 성공하면 사용자가 입력한 아이디와 비밀번호를 `Prefs` 클래스에 전달합니다
+`LoginActivity`를 확인한 결과, 로그인이 성공하면 사용자가 입력한 아이디와 비밀번호를 `Prefs` 클래스에 전달합니다.
 
 ```java
 if (auth) {
@@ -27,7 +27,7 @@ if (auth) {
 }
 ```
 
-`Prefs` 클래스는 두 값을 별도의 보호 없이 `SharedPreferences`에 저장
+`Prefs` 클래스는 두 값을 별도의 보호 없이 `SharedPreferences`에 저장합니다.
 
 ```java
 public final void setUsername(String value) {
@@ -39,14 +39,14 @@ public final void setPassword(String value) {
 }
 ```
 
-따라서 로그인 정보는 다음 파일에 평문 XML로 저장됩니다
+따라서 로그인 정보는 다음 파일에 평문 XML로 저장됩니다.
 
 ```
 /data/data/com.insecureshop/shared_prefs/Prefs.xml
 ```
 
-> 계정이 앱 내부에 하드코딩된 것은 1번 취약점이고, 18번에서는 해당 계정으로 로그인한 뒤 입력한 비밀번호가 로컬에 어떻게 저장되는지만 확인
-> 
+> 계정이 앱 내부에 하드코딩된 것은 1번 취약점이고, 18번에서는 해당 계정으로 로그인한 뒤 입력한 비밀번호가 로컬에 어떻게 저장되는지만 확인합니다.
+>
 
 ### Exploit
 
@@ -58,15 +58,15 @@ public final void setPassword(String value) {
 adb devices 
 adb shell
 su
-cd /data/data/com.insecureshop/shahred_prefs
+cd /data/data/com.insecureshop/shared_prefs
 cat Prefs.xml
 ```
 
 ![image.png](images/image.png)
 
-비밀번호가 암호문이나 해시가 아니라 입력한 원문 그대로 저장도미. 
+비밀번호가 암호문이나 해시가 아니라 입력한 원문 그대로 저장됩니다.
 
-취약점의 원인은 로그인 비밀번호 원문을 불필요하게 `SharedPreferences`에 저장합니다
+취약점의 원인은 로그인 비밀번호 원문을 불필요하게 `SharedPreferences`에 저장하는 것입니다.
 
 ## 3. Impact (파급효과)
 
@@ -77,7 +77,7 @@ cat Prefs.xml
 
 **추가로 가능할 수 있는 것**
 
-- 크리덴셜 스터핑이 가능합니다
+- 크리덴셜 스터핑이 가능합니다.
 
 ## 4. 회고
 

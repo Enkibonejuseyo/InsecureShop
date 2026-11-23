@@ -14,7 +14,7 @@
 
 ## 2. 분석 및 풀이 과정
 
-onReceivedSslError()를 오버라이드한 곳은 딱 한 곳, CustomWebViewClient다.
+onReceivedSslError()를 오버라이드한 곳은 CustomWebViewClient 한 곳뿐입니다.
 
 ```java
 [CustomWebViewClient]
@@ -78,22 +78,22 @@ adb shell settings get global http_proxy
 **추가로 가능할 수 있는 것 (추측 시나리오)**
 
 - 공격자가 실제로 네트워크 경로상에 위치하면(공용 Wi-Fi, ARP 스푸핑, 악성 AP 등) 세션 토큰·자격증명·개인정보를 탈취할 수 있습니다.
-- Intercept로 응답을 변조하면 도청을 넘어 무결성 침해(피싱 페이지 / 악성 스크립트 주입)로 확대됩니다. 이 WebView는 setJavaScriptEnabled(true), setAllowUniversalAccessFromFileURLs(true)가 켜져 있어, 주입된 스크립트가 로컬 파일 접근으로 이어질 여지가 있다(파일 탈취 취약점 연계 — 13/17번 계열).
+- Intercept로 응답을 변조하면 도청을 넘어 무결성 침해(피싱 페이지 / 악성 스크립트 주입)로 확대됩니다. 이 WebView는 setJavaScriptEnabled(true), setAllowUniversalAccessFromFileURLs(true)가 켜져 있어, 주입된 스크립트가 로컬 파일 접근으로 이어질 여지가 있습니다(파일 탈취 취약점 연계 — 13/17번 계열).
 - /web 경로의 임의 URL 로드와 결합하면, 공격자가 원하는 https 페이지를 띄운 뒤 그 트래픽을 MITM하는 2단 공격이 가능합니다.
 - 매니페스트에 usesCleartextTraffic="true"가 설정돼 평문 HTTP까지 허용되므로 공격 표면이 더 넓습니다.
 
-> 검증한 사실: proceed() 구현 + Burp 가짜 인증서 통과(HTTPS 평문 노출)까지 확인합니다. 추측한 시나리오: 실제 자격증명 탈취·응답 변조·파일 유출은 공격자가 네트워크 경로를 장악했을 때 또는 타 취약점 연계 시의 시나리오.
+> 검증한 사실: proceed() 구현 + Burp 가짜 인증서 통과(HTTPS 평문 노출)까지 확인합니다. 추측한 시나리오: 실제 자격증명 탈취·응답 변조·파일 유출은 공격자가 네트워크 경로를 장악했을 때 또는 타 취약점 연계 시에 가능한 시나리오입니다.
 
 ## 4. 회고
 
 - 새롭게 알게 된 개념이나 기술
     - onReceivedSslError의 기본 동작은 cancel()(차단)이고, 오버라이드해서 proceed()를 부르는 순간 인증서 검증이 무력화됩니다.
     - Burp CA를 설치하지 않는 것이 취약점을 격리해 증명하는 조건입니다. CA를 신뢰로 깔면 정상 앱도 전부 가로채여 취약 여부를 구분할 수 없습니다.
-    - 에뮬레이터는 별도 VM이라 호스트의 루프백에 못 닿습니다 → 디바이스 프록시는 호스트 LAN IP, Burp 리스너는 All interfaces, 이 둘이 한 세트입니다.
+    - 에뮬레이터는 별도 VM이라 호스트의 루프백에 닿지 못합니다 → 디바이스 프록시는 호스트 LAN IP, Burp 리스너는 All interfaces, 이 둘이 한 세트입니다.
     - 암묵적 인텐트는 data URI가 붙어야 WebViewActivity에 매칭됩니다. URI가 안 붙으면 같은 VIEW 액션의 ChooserActivity로 해석됩니다.
 - 풀이 과정에서 어려웠던 점
-    - 명령어를 여러 줄(`\`)로 나눠 붙여넣었더니 첫 줄만 실행돼 ChooserActivity가 열렸습니다. 한 줄로 작성해 해결.
-    - 프록시 양쪽(디바이스 목적지 = LAN IP, Burp 바인딩 = All interfaces)을 맞추는 것, 그리고 Burp 종료 후 디바이스 프록시를 수동으로 원복(:0)해야 인터넷이 정상으로 돌아오는 것.
+    - 명령어를 여러 줄(`\`)로 나눠 붙여넣었더니 첫 줄만 실행돼 ChooserActivity가 열렸습니다. 한 줄로 작성하여 해결했습니다.
+    - 프록시 양쪽(디바이스 목적지 = LAN IP, Burp 바인딩 = All interfaces)을 맞추고, Burp 종료 후 디바이스 프록시를 수동으로 원복(:0)해야 인터넷이 정상으로 돌아오는 점이 번거로웠습니다.
 
 **OWASP Mobile Top 10 (2024):** M5 – Insecure Communication (안전하지 않은 통신)
 

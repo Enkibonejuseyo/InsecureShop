@@ -11,21 +11,21 @@
 The insecure implementation used in ResultActivity can be used to access arbitrary content providers.
 
 > ResultActivity의 안전하지 않은 구현을 이용하면 임의의 Content Provider에 접근할 수 있습니다.
-> 
+>
 
 ## 2. 분석 및 풀이 과정
 
-11과 굉장히 유사합니다
+11번 취약점과 매우 유사합니다.
 
 ![image.png](images/image.png)
 
-`exported="true"`가 설정돼 있습니다
+`exported="true"`가 설정되어 있습니다.
 
-ResultActivity에서 `setResult(-1, getIntent());` 라는 부분이 있는데, 여기에 제삼자 앱에 `grantUriPermission`를 부여할 수 있게 인텐트를 쏘면 안드로이드가 처리해주게 될 것
+ResultActivity에 `setResult(-1, getIntent());` 부분이 있는데, 여기에 제3자 앱이 `grantUriPermission`을 부여받을 수 있도록 인텐트를 전달하면 안드로이드가 이를 처리하게 됩니다.
 
 ![image.png](images/image_1.png)
 
-앱 만들어서 재현까지 함
+직접 앱을 제작하여 재현했습니다.
 
 - MainActivity.java
     
@@ -206,11 +206,11 @@ ResultActivity에서 `setResult(-1, getIntent());` 라는 부분이 있는데, �
 
 **실제로 가능한 것**
 
-- ResultAcitivity가 인텐트를 처리하는데, 검증이 없어 내부 요청이 가능합니다
+- ResultActivity가 인텐트를 처리하지만 검증이 없어 내부 요청이 가능합니다.
 
 **추가로 가능할 수 있는 것**
 
-내부에서 인텐트로 위험한 처리를 수행하는 기능이 있다면, 명령 수행이 가능할 것 (14번처럼)
+내부에서 인텐트로 위험한 처리를 수행하는 기능이 있다면 명령 수행이 가능합니다.
 
 ## 4. 회고
 

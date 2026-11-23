@@ -46,7 +46,7 @@ public void onReceive(Context context, Intent intent) {
 }
 ```
 
-두 곳 모두 url 값을 하드코딩해서 넘기기 때문에, 발신하는 행위 자체는 취약점이 아닙니다. 중요한 것은 `com.insecureshop.action.WEBVIEW` 라는 "암묵적 액션"을 쓴다는 사실이고, 진짜 급소는 이 액션을 받아서 url을 처리하는 쪽입니다. 그래서 `com.insecureshop.action.WEBVIEW` 액션명 자체를 전역검색해서 "받는 쪽"을 찾습니다.
+두 곳 모두 url 값을 하드코딩해서 넘기기 때문에, 발신하는 행위 자체는 취약점이 아닙니다. 중요한 것은 `com.insecureshop.action.WEBVIEW` 라는 "암묵적 액션"을 쓴다는 사실이고, 핵심은 이 액션을 받아서 url을 처리하는 쪽입니다. 그래서 `com.insecureshop.action.WEBVIEW` 액션명 자체를 전역검색해서 "받는 쪽"을 찾습니다.
 
 AndroidManifest.xml을 확인하면 WebView2Activity가 이 액션을 받습니다. intent-filter가 선언되어 있으므로 exported를 명시하지 않아도 자동으로 exported=true가 되어 외부 앱에서 접근이 가능하고, category에 DEFAULT가 있어 암묵적 액티비티 호출이 실제로 라우팅됩니다.
 
@@ -72,7 +72,7 @@ String data = getIntent().getExtras().getString("url");
 webview.loadUrl(data);
 ```
 
-이번 취약점의 핵심은 WebView2Activity를 명시적으로 직접 부르는 것이 아니라(그건 암묵적 인텐트를 쓰지 않으므로 이 문제의 범위가 아님), 앱 내부의 "브로드캐스트를 가로채서" 임의의 url로 WebView를 띄우는 것입니다.
+이번 취약점의 핵심은 WebView2Activity를 명시적으로 직접 부르는 것이 아니라(이는 암묵적 인텐트를 쓰지 않으므로 이 문제의 범위가 아니기 때문입니다), 앱 내부의 "브로드캐스트를 가로채서" 임의의 url로 WebView를 띄우는 것입니다.
 
 흐름은 2단 구조입니다.
 
@@ -171,7 +171,7 @@ InsecureShop에 로그인한 뒤 상품 목록(ProductListActivity) 화면을 �
 
 ![PoC 실행: 암묵적 브로드캐스트를 가로채 WebView에 임의 URL 로드](images/demo.gif)
 
-(한계) 일반 sendBroadcast는 ordered 브로드캐스트가 아니라 우선순위를 높여도 InsecureShop의 원래 리시버 수신을 막지 못합니다. 따라서 공격자가 방송을 직접 발사하는 경우 정상 화면(insecureshop.com)이 함께 뜰 수 있습니다. 순수한 가로채기만 보이려면 방송을 직접 쏘지 않고, 피해자가 상품 more info를 클릭하도록 둔 채 공격자 리시버만 등록해 대기하면 됩니다.
+(한계) 일반 sendBroadcast는 ordered 브로드캐스트가 아니라 우선순위를 높여도 InsecureShop의 원래 리시버 수신을 막지 못합니다. 따라서 공격자가 방송을 직접 발사하는 경우 정상 화면(insecureshop.com)이 함께 뜰 수 있습니다. 가로채기만 재현하려면 브로드캐스트를 직접 전송하지 않고, 피해자가 상품 more info를 클릭하도록 둔 채 공격자 리시버만 등록해 대기하면 됩니다.
 
 ## 3. Impact (파급효과)
 
@@ -181,7 +181,7 @@ InsecureShop에 로그인한 뒤 상품 목록(ProductListActivity) 화면을 �
 
 **추가로 가능할 수 있는 것**
 
-- 같은 WebView2Activity에 allowUniversalAccessFromFileURLs(true)가 켜져 있어, file:// 로드와 결합하면 로컬 파일(Prefs.xml의 평문 자격증명)을 읽어 원격으로 유출할 수 있다(17번 취약점 연계).
+- 같은 WebView2Activity에 allowUniversalAccessFromFileURLs(true)가 켜져 있어, file:// 로드와 결합하면 로컬 파일(Prefs.xml의 평문 자격증명)을 읽어 원격으로 유출할 수 있습니다(17번 취약점 연계).
 - SSL 오류를 무시하는 구현(16번)과 결합하면 WebView가 로드하는 트래픽에 대한 MITM이 가능합니다.
 
 ## 4. 회고

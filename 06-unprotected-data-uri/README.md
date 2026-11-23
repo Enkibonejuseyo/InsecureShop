@@ -107,15 +107,15 @@ class MainActivity : AppCompatActivity() {
 
 앱 실행 후 “https://www.google.com”을 Extra로 보내는 버튼(google)을 클릭하면 WebView로 구글이 열립니다.
 
-![풀이 예시 1 - google](images/google.gif)
+결과 표시 1
 
-풀이 예시 1 - google
+![결과 표시 1](images/google.gif)
 
-앱 실행 후 “https://www.naver.com”을 Extra로 보내는 버튼(google)을 클릭하면 WebView가 Chrome으로 연결시켜 네이버가 열립니다.
+앱 실행 후 “https://www.naver.com”을 Extra로 보내는 버튼(naver)을 클릭하면 WebView가 Chrome으로 연결되어 네이버가 열립니다.
 
-![풀이 예시 2](images/naver.gif)
+결과 표시 2
 
-풀이 예시 2
+![결과 표시 2](images/naver.gif)
 
 검증되지 않은 url을 검사하지 않고 WebView로 여는 것까지 확인했지만 google은 WebView에서 바로 열리고 naver는 Chrome로 연결시키는 이유는 찾지 못했습니다.
 
@@ -127,8 +127,8 @@ class MainActivity : AppCompatActivity() {
 
 **추가로 가능할 수 있는 것**
 
-- JavaScript가 활성화 되어있어 세션/쿠키조작, 동적 피싱이 가능합니다.
-- 파일 접근 속성이 활성화 되어있어 로컬 파일이 유출될 수 있습니다.
+- JavaScript가 활성화되어 있어 세션·쿠키 조작, 동적 피싱이 가능합니다.
+- 파일 접근 속성이 활성화되어 있어 로컬 파일이 유출될 수 있습니다.
 
 ## 4. 회고
 
