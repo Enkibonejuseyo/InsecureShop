@@ -8,10 +8,9 @@
 
 ## 1. Description (문제 개요)
 
-The insecure implementation used in ResultActivity can be used to access arbitrary content providers.
+> The insecure implementation used in ResultActivity can be used to access arbitrary content providers.
 
-> ResultActivity의 안전하지 않은 구현을 이용하면 임의의 Content Provider에 접근할 수 있습니다.
->
+ResultActivity의 안전하지 않은 구현을 이용하면 임의의 Content Provider에 접근할 수 있습니다.
 
 ## 2. 분석 및 풀이 과정
 
@@ -210,12 +209,8 @@ ResultActivity에 `setResult(-1, getIntent());` 부분이 있는데, 여기에 �
 
 **추가로 가능할 수 있는 것**
 
-내부에서 인텐트로 위험한 처리를 수행하는 기능이 있다면 명령 수행이 가능합니다.
+- 내부에서 인텐트로 위험한 처리를 수행하는 기능이 있다면 명령 수행이 가능합니다.
 
 ## 4. 회고
 
 **OWASP Mobile Top 10 (2024):** M8 – Security Misconfiguration (보안 구성 오류)
-
-**참고 자료** (필요시 추가)
-
-- 참고한 문서 및 Write-up 링크
