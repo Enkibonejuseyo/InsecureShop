@@ -44,13 +44,13 @@
 
 `grantUriPermissions="true"` 로 제공자의 범위 내에 있는 모든 데이터에 권한 관할을 부여할 수 있습니다.
 
-![[https://developer.android.com/guide/topics/manifest/grant-uri-permission-element?hl=ko](https://developer.android.com/guide/topics/manifest/grant-uri-permission-element?hl=ko)](11%20Insecure%20use%20of%20FilePaths%20in%20FileProvider(FileP/image.png)
+![grantUriPermissions 공식 문서](images/image.png)
 
 [https://developer.android.com/guide/topics/manifest/grant-uri-permission-element?hl=ko](https://developer.android.com/guide/topics/manifest/grant-uri-permission-element?hl=ko)
 
 아래의 이미지를 보면 `meta-data`에서 원하는 디렉터리를 지정하는 xml 파일을 가리킨다고 합니다.
 
-![[https://developer.android.com/training/secure-file-sharing/setup-sharing?hl=ko](https://developer.android.com/training/secure-file-sharing/setup-sharing?hl=ko)](11%20Insecure%20use%20of%20FilePaths%20in%20FileProvider(FileP/image%201.png)
+![FileProvider 경로 설정 공식 문서](images/image_1.png)
 
 [https://developer.android.com/training/secure-file-sharing/setup-sharing?hl=ko](https://developer.android.com/training/secure-file-sharing/setup-sharing?hl=ko)
 
@@ -470,19 +470,19 @@ protected void onCreate(Bundle savedInstanceState) {
 
 `onCreate()` 를 살펴보면 `setResult()`와 `getIntent()`를 확인할 수 있습니다.
 
-![[https://developer.android.com/reference/android/app/Activity#setResult(int, android.content.Intent)](https://developer.android.com/reference/android/app/Activity#setResult(int,%20android.content.Intent))](11%20Insecure%20use%20of%20FilePaths%20in%20FileProvider(FileP/image%203.png)
+![setResult() 공식 문서](images/image_3.png)
 
 [https://developer.android.com/reference/android/app/Activity#setResult(int, android.content.Intent)](https://developer.android.com/reference/android/app/Activity#setResult(int,%20android.content.Intent))
 
 해당 자료를 보면 `int resultCode`와 `Intent data` 를 받는 것을 확인할 수 있는데
 
-![[https://developer.android.com/reference/android/app/Activity#RESULT_OK](https://developer.android.com/reference/android/app/Activity#RESULT_OK)](11%20Insecure%20use%20of%20FilePaths%20in%20FileProvider(FileP/image%204.png)
+![RESULT_OK 공식 문서](images/image_4.png)
 
 [https://developer.android.com/reference/android/app/Activity#RESULT_OK](https://developer.android.com/reference/android/app/Activity#RESULT_OK)
 
 `-1(RESULT_OK)` 를 받는 것을 볼 수 있고,
 
-![[https://developer.android.com/reference/android/app/Activity#getIntent()](https://developer.android.com/reference/android/app/Activity#getIntent())](11%20Insecure%20use%20of%20FilePaths%20in%20FileProvider(FileP/image%205.png)
+![getIntent() 공식 문서](images/image_5.png)
 
 [https://developer.android.com/reference/android/app/Activity#getIntent()](https://developer.android.com/reference/android/app/Activity#getIntent())
 

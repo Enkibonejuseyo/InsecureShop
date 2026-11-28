@@ -9,8 +9,8 @@
 ## 1. Description (문제 개요)
 
 > Possible to steal files from app's local storage via ChooserActivity.
+
 ChooserActivity를 통해 앱의 로컬 저장소에 있는 임의의 파일을 탈취할 수 있습니다.
->
 
 ## 2. 분석 및 풀이 과정
 
@@ -20,7 +20,7 @@ ChooserActivity를 통해 앱의 로컬 저장소에 있는 임의의 파일을 
 
 ### ChooserActivity 소스코드 분석
 
-#### onCreacte() 메서드 분석
+#### onCreate() 메서드 분석
 
 <aside>
 
@@ -42,6 +42,8 @@ protected void onCreate(Bundle savedInstanceState) {
     
     `super`는 부모 클래스를 의미합니다.
     
+    ![AppCompatActivity 상속 구조](images/image_1.png)
+    
     
     
     다음과 같이 AppCompatActivity를 extends(상속)받습니다.
@@ -62,7 +64,7 @@ protected void onCreate(Bundle savedInstanceState) {
     
 - **`Intent intent = getIntent();`**
     
-    먼저 첫 번째 줄은 현재 액티비티(ChooserActivity) 실행할 때 전달된 intent 객체가 있을텐데 그거를 가져와서 intent 변수에 저장하는 것입니다.
+    먼저 첫 번째 줄은 현재 액티비티(ChooserActivity) 실행할 때 전달된 intent 객체를 가져와 intent 변수에 저장하는 것입니다.
     
     - `Intent`는 자료형이고 `intent`는 변수입니다.
     
@@ -477,7 +479,7 @@ return fileName;
 scheme이 file과 같으면 URI의 마지막 경로를 반환합니다.
 
 **마지막 경로란?**
-→ 예) file:///storage/emulated/0/insecureshop/<u>**test.txt**</u>
+→ 예) file:///storage/emulated/0/insecureshop/**test.txt**
 
 그러면 파일 이름(test.txt)을 추출한 뒤 getFilename() 메서드를 종료합니다.
 
@@ -697,7 +699,7 @@ other에게 접근 권한이 없는 것을 확인했습니다. 따라서 일반�
 
 `/data/data/com.insecureshop/shared_prefs/Prefs.xml`
 
-**3. 원본 파일이랑 sha256 비교**
+**3. 원본 파일과 SHA-256 비교**
 
 복사가 정상적으로 이루어졌는지 확인하기 위함입니다.
 
@@ -728,7 +730,7 @@ ChooserActivity를 실행해 내부 파일 복사를 시도합니다.
 
 **5. 외부 저장소에서 복사 파일 확인**
 
-[앞서 분석한 `makeTempCopy()` 메서드](7%20Theft%20of%20Arbitrary%20(%EC%9E%84%EC%9D%98%EC%9D%98%20%EB%8C%80%EC%83%81%20%ED%83%88%EC%B7%A8)%203fc9a67ec5fd80ff928eea7b9737f107.md)에서 외부 저장소에 `insecureshop` 디렉터리를 생성하고, 해당 경로에 파일을 복사하도록 구현되어 있었습니다.
+앞서 분석한 `makeTempCopy()` 메서드에서 외부 저장소에 `insecureshop` 디렉터리를 생성하고, 해당 경로에 파일을 복사하도록 구현되어 있었습니다.
 
 일반적인 안드로이드 에뮬레이터에서 외부 저장소는 다음 경로에 해당합니다.
 

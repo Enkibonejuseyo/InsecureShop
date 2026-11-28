@@ -9,8 +9,8 @@
 ## 1. Description (문제 개요)
 
 > Arbitrary Code Execution via third-party package contexts.
+
 서드파티 패키지의 Context를 통해 공격자가 임의의 코드를 실행할 수 있습니다.
->
 
 ## 2. 분석 및 풀이 과정
 
@@ -101,7 +101,7 @@ Toast.makeText(getApplicationContext(), "Invalid username and password", 1).show
     3번째 반복: info = InsecureShop의 PackageInfo
     ```
     
-    이런 식으로 됩니다. 쉽게 말해서 패키지 목록 있는거 하나씩 꺼내서 info에 넣는다고 생각하면 됩니다.
+    이런 식으로 됩니다. 쉽게 말해서 패키지 목록에 있는 것을 하나씩 꺼내서 info에 넣는다고 생각하면 됩니다.
     
 - **`String packageName = info.packageName;`**
     
@@ -281,7 +281,7 @@ id 명령어가 실행된 것을 확인할 수 있습니다.
 
 **추가로 가능할 수 있는 것**
 
-- InsecureShop 내부 파일이나 로그인 정보 접근 및 변조
+- InsecureShop 내부 파일이나 로그인 정보에 접근·변조할 수 있습니다.
 
 ## 4. 회고
 

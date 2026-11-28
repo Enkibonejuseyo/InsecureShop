@@ -48,7 +48,7 @@ Extra로 받아온 해당 클래스를 UploadTask로 형변환 합니다.(상속
 그 후 해당 객체의 init함수에게 받아온 Extra들을 intent형태로 전달하고 실행된 값을 return합니다.
 
 ```java
-**[UploadService]**
+[UploadService]
 
 public static String NAMESPACE = "net.gotev";
 private static final String ACTION_UPLOAD_SUFFIX = ".uploadservice.action.upload";
@@ -124,10 +124,10 @@ UploadTask getTask(Intent intent) {
 }
 ```
 
-여기서부터는 결과적 공격 흐름에는 포함되지 않지만 데이터를 어떤 식으로 전송해야 할지에 대한 분석입니다. 공격자가 UploadTask에 전달할 수 있는 데이터는 (UploadTaskParameters)형태의 “taskParmeters”키/값입니다.
+여기서부터는 결과적 공격 흐름에는 포함되지 않지만 데이터를 어떤 식으로 전송해야 할지에 대한 분석입니다. 공격자가 UploadTask에 전달할 수 있는 데이터는 (UploadTaskParameters)형태의 “taskParameters”키/값입니다.
 
 ```java
-**[UploadTask]**
+[UploadTask]
 
 protected void init(UploadService service, Intent intent) throws IOException {
     this.notificationManager = (NotificationManager) service.getSystemService("notification");
@@ -176,7 +176,7 @@ UploadTaskParameters의 부모 클래스가 Parcelable인데 이 클래스는 wr
 writeToParcel함수를 보면 입력해야할 데이터가 총 6개인데 `notificationConfig`는 알림 표시용 설정으로 파일 전송 자체에는 영향이 없고, writeParcelable(null, 0)이 null을 허용하기 때문에 null로 대체 가능합니다.
 
 ```java
-**[UploadTaskParameters]**
+[UploadTaskParameters]
 
 public final class UploadTaskParameters implements Parcelable {
     public static final Parcelable.Creator<UploadTaskParameters> CREATOR = new Parcelable.Creator<UploadTaskParameters>() { // from class: net.gotev.uploadservice.UploadTaskParameters.1
@@ -236,7 +236,7 @@ upload함수는 자식 클래스(MultipartUploadTask)의 getBodyLength()함수�
 totalBodyBytes는 HurlStackConnection형태이고, 해당 클래스의 getResponse 함수는 다음과 같습니다.
 
 ```java
-**[HttpUploadTask]**
+[HttpUploadTask]
 
 public abstract class HttpUploadTask extends UploadTask implements HttpConnection.RequestBodyDelegate, BodyWriter.OnStreamWriteListener {
     private static final String LOG_TAG = HttpUploadTask.class.getSimpleName();
@@ -286,7 +286,7 @@ public static HttpStack HTTP_STACK = new HurlStack();
 HurlStack.createNewConnection은 HurlStackConnection을 반환합니다.
 
 ```java
-**[HurlStack]**
+[HurlStack]
 
 public HttpConnection createNewConnection(String method, String url) throws IOException {
         return new HurlStackConnection(method, url, this.mFollowRedirects, this.mUseCaches, this.mConnectTimeout, this.mReadTimeout);
@@ -294,7 +294,7 @@ public HttpConnection createNewConnection(String method, String url) throws IOEx
 ```
 
 ```java
-**[HurlStackConnection]**
+[HurlStackConnection]
 
 public ServerResponse getResponse(HttpConnection.RequestBodyDelegate delegate) throws IOException {
     HurlBodyWriter bodyWriter = new HurlBodyWriter(this.mConnection.getOutputStream());
@@ -307,7 +307,7 @@ public ServerResponse getResponse(HttpConnection.RequestBodyDelegate delegate) t
 delegate.onBodyReady를 따라가면 구현이 되어 있지 않은데, HttpUploadTask가 HttpConnection을 implements하고 있고 이를 자식 클래스인 MultipartUploadTask에서 구현하고 있습니다.
 
 ```java
-**[HttpConnection]**
+[HttpConnection]
 public interface HttpConnection {
 
     public interface RequestBodyDelegate {
@@ -319,7 +319,7 @@ public interface HttpConnection {
 그래서 MultipartUploadTask.onBodyReady 와 같습니다.
 
 ```java
-**[MultipartUploadTask]**
+[MultipartUploadTask]
 
 public void onBodyReady(BodyWriter bodyWriter) throws IOException {
     writeRequestParameters(bodyWriter);
@@ -355,7 +355,7 @@ HttpUploadTask클래스 또한 추상클래스이기 때문에 상속받는 클�
 UploadFile의 생성자를 보면 SchemeHandlerFactory.getInstance로 경로 비교하는 조건문이 있습니다.
 
 ```java
-**[UploadFile]**
+[UploadFile]
 
     public UploadFile(String path) throws FileNotFoundException {
         this.properties = new LinkedHashMap<>();
@@ -388,7 +388,7 @@ UploadFile의 생성자를 보면 SchemeHandlerFactory.getInstance로 경로 비
 SchemeHandlerFactory 클래스의 getInstance함수는 해당 클래스로 객체를 하나 만듭니다. 그래서 생성자를 보면 파일 절대경로에 어떤 scheme을 사용해야 하는지 나와 있습니다. (’/’ 와 ‘content://’만 사용 가능)
 
 ```java
-**[SchemeHandlerFactory]**
+[SchemeHandlerFactory]
 
     private static class LazyHolder {
         private static final SchemeHandlerFactory INSTANCE = new SchemeHandlerFactory();
@@ -434,7 +434,7 @@ SchemeHandlerFactory 클래스의 getInstance함수는 해당 클래스로 객�
 탈취할 파일과 업로드 파라미터를 설정합니다. HTTP 통신 설정 후 Intent를 조립하고 서비스를 호출합니다.
 
 ```java
-**[Test App - MainActivity.java]**
+[Test App - MainActivity.java]
 
 package com.using_components;
 
