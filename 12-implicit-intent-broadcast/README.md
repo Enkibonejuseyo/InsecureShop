@@ -25,7 +25,7 @@ broadcast만 전역검색하면 결과가 너무 많아서 정규식을 사용�
 broadcast로 intent를 전송하는 부분을 전수확인 했더니 AboutUsActivity에서 “암묵적/자격증명” 키워드를 추가로 만족합니다. 그리고 exported=true 설정으로 인해 외부에서 접근도 가능합니다.
 
 ```java
-**[AndroidManifest.xml]**
+[AndroidManifest.xml]
 
 <activity
     android:name="com.insecureshop.AboutUsActivity"
@@ -36,7 +36,7 @@ AboutUsActivity를 보면 로그인 여부를 확인한 후 로그인이 되어 
 로그인이 되어있다면 아래 코드를 실행합니다. username과 password를 Extra에 담아서 액션명이 “com.insecureshop.action.BROADCAST”인 모든 컴포넌트에게 전달합니다.
 
 ```java
-**[AboutUsActivity]**
+[AboutUsActivity]
 
 public final void onSendData(View view) {
     Intrinsics.checkParameterIsNotNull(view, "view");
@@ -64,7 +64,7 @@ public final void onSendData(View view) {
 ![image.png](images/image_1.png)
 
 ```xml
-**[activity_about_us.xml]**
+[activity_about_us.xml]
 
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -105,7 +105,7 @@ public final void onSendData(View view) {
 필터에 맞는 브로드캐스트가 도착하면 시스템이 receiver의 onReceive()를 호출합니다. 그러면 리시버는 넘겨받은 intent에서 Extra(username,password)를 logView에 추가합니다.
 
 ```java
-**[Test App - MainActivity.java]**
+[Test App - MainActivity.java]
 
 package com.implict_intent;
 

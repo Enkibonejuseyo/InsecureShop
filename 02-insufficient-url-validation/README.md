@@ -9,8 +9,8 @@
 ## 1. Description (문제 개요)
 
 > Possible to load any arbitrary URL in webview via Deeplink.
+
 딥링크를 통해 웹뷰(WebView)에 임의의 URL을 로드하는 것이 가능합니다.
->
 
 ## 2. 분석 및 풀이 과정
 
@@ -31,7 +31,7 @@ WebViewActivity
 ### WebViewActivity 소스코드 분석
 
 ```java
-protectedvoidonCreate(BundlesavedInstanceState){
+protected void onCreate(Bundle savedInstanceState) {
 super.onCreate(savedInstanceState);
 ```
 
@@ -68,7 +68,7 @@ setTitle(getString(R.string.webview));
 - `settings4.setAllowUniversalAccessFromFileURLs(true);` : `file://` 페이지의 JS가 다른 출처 접근하도록 허용
 - `settings5.setUserAgentString(this.USER_AGENT);` : User-Agent 문자 지정
 
-위의 설정을 `getSettings()`가 하나하나 가져오기 보다는 얘네를 관리하는 `WebSettings`를 만든다고 생각하면 됩니다.
+위의 설정을 `getSettings()`가 하나하나 가져오기보다는 이들을 관리하는 `WebSettings`를 만든다고 생각하면 됩니다.
 
 ![image.png](images/image_3.png)
 
@@ -127,7 +127,7 @@ if (queryParameter == null) {
 
 ![image.png](images/image_5.png)
 
-- `if (queryParameter.endsWith("[insecureshopapp.com](http://insecureshopapp.com/)")) {
+- `if (queryParameter.endsWith("insecureshopapp.com")) {
 data = uri.getQueryParameter("url");
 }`
     
@@ -166,7 +166,7 @@ Prefs.INSTANCE.getInstance(this).setData(data);
 data가 null이면 종료되지만 `return`과 달라서 아래 코드까지 수행합니다.
 
 `webview.loadUrl(data);`는 webview에 로드하도록 요청하는 코드입니다.
-= 쉽게 말해 data 변수에 있는거 웹페이지에 열도록 합니다.
+= 쉽게 말해 data 변수에 있는 것을 웹페이지에 열도록 합니다.
 
 <aside>
 
@@ -228,7 +228,7 @@ else {
 
 ![image.png](images/image_6.png)
 
-`WebViewaActivity`의 `intent-filter`를 보면 android.intent.action.VIEW와 스킴과 호스트를 알 수 있습니다. 해당 정보를 통해 adb 명령어를 사용합니다.
+`WebViewActivity`의 `intent-filter`를 보면 android.intent.action.VIEW와 스킴과 호스트를 알 수 있습니다. 해당 정보를 통해 adb 명령어를 사용합니다.
 
 adb를 통해 실행합니다.
 

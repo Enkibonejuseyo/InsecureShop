@@ -8,10 +8,9 @@
 
 ## 1. Description (문제 개요)
 
-An exported activity registers a broadcast during onCreate method execution. An attacker can trigger this broadcast and provide arbitrary URL in 'web_url' parameter.
+> An exported activity registers a broadcast during onCreate method execution. An attacker can trigger this broadcast and provide arbitrary URL in 'web_url' parameter.
 
-> export된 액티비티가 onCreate 실행 중 브로드캐스트를 등록합니다. 공격자는 이 브로드캐스트를 실행하고 'web_url' 매개변수에 임의의 URL을 넣을 수 있습니다.
->
+export된 액티비티가 onCreate 실행 중 브로드캐스트를 등록합니다. 공격자는 이 브로드캐스트를 실행하고 'web_url' 매개변수에 임의의 URL을 넣을 수 있습니다.
 
 ## 2. 분석 및 풀이 과정
 
@@ -96,7 +95,7 @@ customReceiver 객체에 IntentFilter를 부여하여 `com.insecureshop.CUSTOM_I
 
 sendBroadcast를 호출하는 메서드는 다음과 같습니다.
 
-- reqeustPinShortcut
+- requestPinShortcut
 - onSendData
 - onClick
 
@@ -245,5 +244,3 @@ am broadcast -a com.insecureshop.CUSTOM_INTENT --es web_url https://google.com
     - 커스텀 메서드가 꼬리를 물고 호출되어 분석 범위가 계속 늘어났고, 어디까지 추적해야 하는지 판단하기 어려웠습니다.
 
 **OWASP Mobile Top 10 (2024):** M8 – Security Misconfiguration (보안 구성 오류)
-
-**참고 자료** (필요시 추가)

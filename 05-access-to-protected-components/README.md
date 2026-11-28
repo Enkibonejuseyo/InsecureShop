@@ -9,8 +9,8 @@
 ## 1. Description (문제 개요)
 
 > The app takes an embedded Intent and passes it to method like startActivity. This allows any third party app to launch any protected component.
+
 앱이 전달받은 Intent를 `startActivity` 같은 메서드에 넘깁니다. 이로 인해 서드파티 앱이 원래 접근할 수 없어야 하는 보호된 컴포넌트를 임의로 실행할 수 있습니다.
->
 
 ## 2. 분석 및 풀이 과정
 
@@ -407,7 +407,7 @@ WebView에서 https://www.naver.com 출력
 **추가로 가능할 수 있는 것**
 
 - 내부 Activity에 민감한 기능이 있으면 인증 우회로 이어질 수 있습니다.
-- 취약한 WebView 설정과 연계되면 내부 데이터 노출 가능성 있습니다.
+- 취약한 WebView 설정과 연계되면 내부 데이터 노출 가능성이 있습니다.
 
 ## 4. 회고
 

@@ -8,10 +8,9 @@
 
 ## 1. Description (문제 개요)
 
-The content provider can be accessed by any third-party app to steal user credentials.
+> The content provider can be accessed by any third-party app to steal user credentials.
 
-> 제3자 앱이 콘텐츠 제공자에 접근하여 사용자 자격 증명을 탈취할 수 있습니다.
->
+제3자 앱이 콘텐츠 제공자에 접근하여 사용자 자격 증명을 탈취할 수 있습니다.
 
 ## 2. 분석 및 풀이 과정
 
@@ -355,7 +354,7 @@ public class MainActivity extends Activity {
 
 **추가로 가능할 수 있는 것**
 
-크리덴셜 스터핑(Credential Stuffing) 공격이 가능해 보입니다.
+- 크리덴셜 스터핑(Credential Stuffing) 공격이 가능해 보입니다.
 
 ## 4. 회고
 
@@ -365,7 +364,7 @@ public class MainActivity extends Activity {
 
 **OWASP Mobile Top 10 (2024):** M8 – Security Misconfiguration (보안 구성 오류)
 
-> 참고 자료(필요시 추가)
+> 참고 자료
 >
 >
 > https://developer.android.com/guide/topics/providers/content-provider-basics?hl=ko

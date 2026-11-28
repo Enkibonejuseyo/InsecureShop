@@ -8,10 +8,9 @@
 
 ## 1. Description (문제 개요)
 
-User credentials are leaked in logcat. Only attackers with physical access to the device can access this information.
+> User credentials are leaked in logcat. Only attackers with physical access to the device can access this information.
 
-> 사용자 자격 증명이 logcat에 노출됩니다. 이 정보는 기기에 물리적으로 접근할 수 있는 공격자만 확인할 수 있습니다.
->
+사용자 자격 증명이 logcat에 노출됩니다. 이 정보는 기기에 물리적으로 접근할 수 있는 공격자만 확인할 수 있습니다.
 
 ## 2. 분석 및 풀이 과정
 

@@ -9,14 +9,12 @@
 ## 1. Description (문제 개요)
 
 > Possible to bypass host validation check to load any arbitrary URL in webview.
+
 호스트(Host) 검증을 우회하여 WebView에서 공격자가 원하는 임의의 URL을 로드할 수 있습니다.
->
 
 ## 2. 분석 및 풀이 과정
 
 2번 문제와의 차이는, 2번이 검증이 미흡한 경우라면 3번은 검증을 우회하는 것이 목적이라는 점입니다.
-
-먼저 2번 문제를 풀 때 [코드](2%20Insufficient%20URL%20Validation%20(%EB%B6%88%EC%B6%A9%EB%B6%84%ED%95%9C%20URL%20%EA%B2%80%EC%A6%9D)%203fa9a67ec5fd80a887b9e441b5f06f60.md)를 참고해보면 ↓
 
 ![image.png](images/image.png)
 
