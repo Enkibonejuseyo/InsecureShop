@@ -8,7 +8,7 @@
 
 ## 1. Description (문제 개요)
 
-> The untrusted URI's passed via loadUrl method allows attackers to pass arbitrary URL in webview.
+> The untrusted URIs passed via loadUrl method allows attackers to pass arbitrary URL in webview.
 
 PrivateActivity에 Extra로 받은 url을 아무런 검증 없이 webview.loadUrl로 실행시키는 코드가 있습니다.
 
