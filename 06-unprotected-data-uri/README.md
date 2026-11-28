@@ -8,16 +8,18 @@
 
 ## 1. Description (문제 개요)
 
-PrivateActivity에 Extra로 받은 url을 아무 검증없이 webview.loadUrl로 실행시키는 코드가 있습니다.
+> The untrusted URIs passed via loadUrl method allows attackers to pass arbitrary URL in webview.
+
+PrivateActivity에 Extra로 받은 url을 아무런 검증 없이 webview.loadUrl로 실행시키는 코드가 있습니다.
 
 ## 2. 분석 및 풀이 과정
 
 5번 취약점을 진행하다가 PrivateActivity에 “url” Extra를 전달하면 아무 검증 없이 해당 url을 연결시키는 코드를 발견했습니다.
 
-setJavaScriptEnabled(true)와 setAllowUniversalAccessFromFileURLS(true)로 인해 더 취약합니다.
+setJavaScriptEnabled(true)와 setAllowUniversalAccessFromFileURLs(true)로 인해 더 취약합니다.
 
 ```java
-**[PrivateActivity]**
+[PrivateActivity]
 
 protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
@@ -53,7 +55,7 @@ protected void onCreate(Bundle savedInstanceState) {
 5번 취약점에서 진행한 앱에 코드를 추가해서 사용했습니다. PrivateActivity를 부를 때 putExtra를 통해 url값도 같이 넘겼습니다.
 
 ```java
-**[Test App2 - MainActivity.kt]**
+[Test App2 - MainActivity.kt]
 
 package com.example.protected_components2
 
